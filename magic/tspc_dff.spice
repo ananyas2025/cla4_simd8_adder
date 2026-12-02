@@ -1,0 +1,27 @@
+* SPICE3 file created from tspc_dff.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 Q inverter_0/in vdd vdd pfet w=23 l=2
++  ad=115 pd=56 as=250 ps=140
+M1001 Q inverter_0/in gnd Gnd nfet w=9 l=2
++  ad=45 pd=28 as=105 ps=82
+M1002 a_38_14# a_13_n17# a_38_n17# Gnd nfet w=4 l=2
++  ad=20 pd=18 as=16 ps=16
+M1003 inverter_0/in CLK a_63_n17# Gnd nfet w=4 l=2
++  ad=20 pd=18 as=16 ps=16
+M1004 a_38_14# CLK vdd vdd pfet w=9 l=2
++  ad=45 pd=28 as=0 ps=0
+M1005 a_13_n17# D gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=0 ps=0
+M1006 a_13_n17# CLK a_13_14# vdd pfet w=9 l=2
++  ad=45 pd=28 as=54 ps=30
+M1007 a_38_n17# CLK gnd Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 inverter_0/in a_38_14# vdd vdd pfet w=9 l=2
++  ad=45 pd=28 as=0 ps=0
+M1009 a_63_n17# a_38_14# gnd Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 a_13_14# D vdd vdd pfet w=9 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 vdd Gnd 4.13fF

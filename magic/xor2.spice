@@ -1,0 +1,12 @@
+* SPICE3 file created from xor2.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 Y A B vdd pfet w=5 l=2
++  ad=165 pd=76 as=30 ps=22
+M1001 B A_bar Y Gnd nfet w=4 l=2
++  ad=24 pd=20 as=132 ps=74
+M1002 B_bar A_bar Y vdd pfet w=5 l=2
++  ad=30 pd=22 as=0 ps=0
+M1003 Y A B_bar Gnd nfet w=4 l=2
++  ad=0 pd=0 as=24 ps=20

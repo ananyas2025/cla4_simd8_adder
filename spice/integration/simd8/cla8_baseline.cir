@@ -1,0 +1,109 @@
+* Baseline Direct 8-bit CLA Adder - Delay and Power Reference
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+.include "../../cla4_blocks.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Input vector period
+.param TCLK=1n
+
+* Input bit waveforms
+VA0 A0 0 PWL(0 1.8 20n 1.8 {20n+1*TCLK-0.1n} 1.8 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 1.8 {20n+3*TCLK-0.1n} 1.8 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 1.8 {20n+8*TCLK-0.1n} 1.8 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 1.8 {20n+11*TCLK} 1.8)
+VA1 A1 0 PWL(0 1.8 20n 1.8 {20n+1*TCLK-0.1n} 1.8 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 1.8 {20n+3*TCLK-0.1n} 1.8 {20n+3*TCLK} 1.8 {20n+4*TCLK-0.1n} 1.8 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 1.8 {20n+6*TCLK-0.1n} 1.8 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 1.8 {20n+11*TCLK} 1.8)
+VA2 A2 0 PWL(0 1.8 20n 1.8 {20n+1*TCLK-0.1n} 1.8 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 1.8 {20n+3*TCLK-0.1n} 1.8 {20n+3*TCLK} 1.8 {20n+4*TCLK-0.1n} 1.8 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 1.8 {20n+11*TCLK} 1.8)
+VA3 A3 0 PWL(0 1.8 20n 1.8 {20n+1*TCLK-0.1n} 1.8 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 1.8 {20n+3*TCLK-0.1n} 1.8 {20n+3*TCLK} 1.8 {20n+4*TCLK-0.1n} 1.8 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 1.8 {20n+6*TCLK-0.1n} 1.8 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 1.8 {20n+8*TCLK-0.1n} 1.8 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 1.8 {20n+11*TCLK} 1.8)
+VA4 A4 0 PWL(0 1.8 20n 1.8 {20n+1*TCLK-0.1n} 1.8 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 1.8 {20n+3*TCLK-0.1n} 1.8 {20n+3*TCLK} 1.8 {20n+4*TCLK-0.1n} 1.8 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 1.8 {20n+6*TCLK-0.1n} 1.8 {20n+6*TCLK} 0 {20n+7*TCLK-0.1n} 0 {20n+7*TCLK} 1.8 {20n+8*TCLK-0.1n} 1.8 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 1.8 {20n+11*TCLK} 1.8)
+VA5 A5 0 PWL(0 1.8 20n 1.8 {20n+1*TCLK-0.1n} 1.8 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 1.8 {20n+3*TCLK-0.1n} 1.8 {20n+3*TCLK} 1.8 {20n+4*TCLK-0.1n} 1.8 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 0 {20n+7*TCLK-0.1n} 0 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 1.8 {20n+11*TCLK} 1.8)
+VA6 A6 0 PWL(0 1.8 20n 1.8 {20n+1*TCLK-0.1n} 1.8 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 1.8 {20n+3*TCLK-0.1n} 1.8 {20n+3*TCLK} 1.8 {20n+4*TCLK-0.1n} 1.8 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 1.8 {20n+6*TCLK-0.1n} 1.8 {20n+6*TCLK} 0 {20n+7*TCLK-0.1n} 0 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 1.8 {20n+11*TCLK} 1.8)
+VA7 A7 0 PWL(0 1.8 20n 1.8 {20n+1*TCLK-0.1n} 1.8 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 1.8 {20n+3*TCLK-0.1n} 1.8 {20n+3*TCLK} 1.8 {20n+4*TCLK-0.1n} 1.8 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 1.8 {20n+8*TCLK-0.1n} 1.8 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 1.8 {20n+11*TCLK} 1.8)
+
+VB0 B0 0 PWL(0 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 0 {20n+2*TCLK-0.1n} 0 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 1.8 {20n+4*TCLK-0.1n} 1.8 {20n+4*TCLK} 1.8 {20n+5*TCLK-0.1n} 1.8 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 1.8 {20n+8*TCLK-0.1n} 1.8 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+VB1 B1 0 PWL(0 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 0 {20n+2*TCLK-0.1n} 0 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 0 {20n+5*TCLK-0.1n} 0 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 0 {20n+7*TCLK-0.1n} 0 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+VB2 B2 0 PWL(0 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 0 {20n+2*TCLK-0.1n} 0 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 0 {20n+5*TCLK-0.1n} 0 {20n+5*TCLK} 1.8 {20n+6*TCLK-0.1n} 1.8 {20n+6*TCLK} 0 {20n+7*TCLK-0.1n} 0 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+VB3 B3 0 PWL(0 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 0 {20n+2*TCLK-0.1n} 0 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 0 {20n+5*TCLK-0.1n} 0 {20n+5*TCLK} 1.8 {20n+6*TCLK-0.1n} 1.8 {20n+6*TCLK} 0 {20n+7*TCLK-0.1n} 0 {20n+7*TCLK} 1.8 {20n+8*TCLK-0.1n} 1.8 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+VB4 B4 0 PWL(0 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 0 {20n+2*TCLK-0.1n} 0 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 0 {20n+5*TCLK-0.1n} 0 {20n+5*TCLK} 1.8 {20n+6*TCLK-0.1n} 1.8 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 1.8 {20n+8*TCLK-0.1n} 1.8 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+VB5 B5 0 PWL(0 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 0 {20n+2*TCLK-0.1n} 0 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 0 {20n+5*TCLK-0.1n} 0 {20n+5*TCLK} 1.8 {20n+6*TCLK-0.1n} 1.8 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+VB6 B6 0 PWL(0 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 0 {20n+2*TCLK-0.1n} 0 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 0 {20n+5*TCLK-0.1n} 0 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+VB7 B7 0 PWL(0 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 0 {20n+2*TCLK-0.1n} 0 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 0 {20n+5*TCLK-0.1n} 0 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 0 {20n+7*TCLK-0.1n} 0 {20n+7*TCLK} 1.8 {20n+8*TCLK-0.1n} 1.8 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+
+* Initial carry input
+VCIN CIN 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 20n 0 {20n+1*TCLK-0.1n} 0 {20n+1*TCLK} 1.8 {20n+2*TCLK-0.1n} 1.8 {20n+2*TCLK} 0 {20n+3*TCLK-0.1n} 0 {20n+3*TCLK} 0 {20n+4*TCLK-0.1n} 0 {20n+4*TCLK} 0 {20n+5*TCLK-0.1n} 0 {20n+5*TCLK} 0 {20n+6*TCLK-0.1n} 0 {20n+6*TCLK} 1.8 {20n+7*TCLK-0.1n} 1.8 {20n+7*TCLK} 0 {20n+8*TCLK-0.1n} 0 {20n+8*TCLK} 1.8 {20n+9*TCLK-0.1n} 1.8 {20n+9*TCLK} 0 {20n+10*TCLK-0.1n} 0 {20n+10*TCLK} 0 {20n+11*TCLK} 0)
+
+* Baseline Direct 8-bit CLA Adder
+XCLA8 A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 CIN S0 S1 S2 S3 S4 S5 S6 S7 COUT vdd CLA8_BASE
+
+* Output loads - specified Wp/Wn = 20λ/10λ inverter
+XL0 S0 SB0 vdd LOAD_INV
+XL1 S1 SB1 vdd LOAD_INV
+XL2 S2 SB2 vdd LOAD_INV
+XL3 S3 SB3 vdd LOAD_INV
+XL4 S4 SB4 vdd LOAD_INV
+XL5 S5 SB5 vdd LOAD_INV
+XL6 S6 SB6 vdd LOAD_INV
+XL7 S7 SB7 vdd LOAD_INV
+XL8 COUT CB vdd LOAD_INV
+
+.control
+    * Input vector period at fmax of the SIMD-Reconfigurable adder
+    let tclk = 0.935n
+    alterparam TCLK = $&tclk
+    reset
+
+    let tstop = 20n + 11*tclk
+    tran 1p $&tstop
+
+    * Worst-case carry propagation delay Cin -> S7 (A = FF, B = 00)
+    meas tran tpd_rise TRIG v(CIN) VAL=0.9 RISE=1 TD=4n TARG v(S7) VAL=0.9 FALL=1 TD=4n
+    meas tran tpd_fall TRIG v(CIN) VAL=0.9 FALL=1 TD=14n TARG v(S7) VAL=0.9 RISE=1 TD=14n
+    let tpd = max(tpd_rise,tpd_fall)
+
+    * Average power over ten input cycles at fmax
+    let pwr = -v(vdd)*i(VDD)
+    let tp1 = 20n + 0.5*tclk
+    let tp2 = 20n + 10.5*tclk
+    meas tran pavg AVG pwr FROM=$&tp1 TO=$&tp2
+
+    * Power-delay product and energy-delay product
+    let pdp = pavg*tpd
+    let edp = pavg*tpd*tpd
+
+    * Convert units
+    let tclk_ns = tclk*1e9
+    let tpd_rise_ps = tpd_rise*1e12
+    let tpd_fall_ps = tpd_fall*1e12
+    let tpd_ps = tpd*1e12
+    let pavg_uW = pavg*1e6
+    let pdp_fJ = pdp*1e15
+    let edp_fJps = edp*1e27
+
+    print tpd_rise_ps
+    print tpd_fall_ps
+    print tpd_ps
+    print pavg_uW
+    print pdp_fJ
+    print edp_fJps
+
+    * Store results in CSV
+    echo "Design,TCLK_ns,tpd_rise_ps,tpd_fall_ps,tpd_ps,Pavg_uW,PDP_fJ,EDP_fJps" > cla8_baseline.csv
+    echo "Baseline,$&tclk_ns,$&tpd_rise_ps,$&tpd_fall_ps,$&tpd_ps,$&pavg_uW,$&pdp_fJ,$&edp_fJps" >> cla8_baseline.csv
+
+    * Plot waveforms
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Part II Q4 - Baseline 8-bit CLA Worst-Case Carry Path'
+    plot v(CIN) v(S3)+2 v(S4)+4 v(S7)+6 v(COUT)+8 xlimit 0n 20n
+    set curplottitle='Ananya Sinha (2025112007) - Part II Q4 - Baseline 8-bit CLA Supply Current at fmax'
+    plot -i(VDD) xlimit 20n $&tstop
+.endc
+
+.end

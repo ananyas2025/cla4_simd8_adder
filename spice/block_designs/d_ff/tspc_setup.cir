@@ -1,0 +1,71 @@
+* D Flip-Flop - TSPC Setup Time Sweep
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+
+.temp 27
+.options noinit
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Test input signals
+.param TDATA=13.5n
+VD D 0 PWL(0 0 {TDATA} 0 {TDATA+100p} 1.8 40n 1.8)
+V_clk CLK 0 PULSE(0 1.8 5n 100p 100p 5n 10n)
+
+* Initial transistor widths
+.param Wp=0.81u
+.param Wn=0.36u
+
+* First stage
+Mp1 N1 D vdd vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+Mp2 Q1 CLK N1 vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+Mn1 Q1 D 0 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+
+* Second stage
+Mp3 Q2 CLK vdd vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+Mn2 N2 CLK 0 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+Mn3 Q2 Q1 N2 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+
+* Third stage
+Mp4 Q3 Q2 vdd vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+Mn4 N3 Q2 0 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+Mn5 Q3 CLK N3 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+
+* Output inverter
+X1 Q3 Q vdd INV
+
+* Capacitive load
+CLOAD Q 0 1f
+
+.control
+    set noinit
+    set brief
+    set quiet
+    set nomoremode
+
+    * Setup time sweep
+    echo "TDATA,Setup_margin_ps,Q_at_18ns,Q_at_23ns" > tspc_setup.csv
+
+    foreach tdval 13.5n 14n 14.5n 14.7n 14.8n 14.9n 14.95n 15n 15.05n
+        alterparam TDATA=$tdval
+        reset
+        tran 1p 40n 0 1p
+
+        * Check output after the target rising clock edge
+        meas tran q18 FIND v(Q) AT=18n
+
+        * Check output retention
+        meas tran q23 FIND v(Q) AT=23n
+
+        * Calculate setup margin
+        let setup_margin = 15.05n - ($tdval + 50p)
+        let setup_margin_ps = setup_margin * 1e12
+
+        * Write results to CSV
+        echo "$tdval,$&setup_margin_ps,$&q18,$&q23" >> tspc_setup.csv
+    end
+.endc
+
+.end

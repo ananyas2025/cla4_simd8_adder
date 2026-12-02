@@ -1,0 +1,64 @@
+* Carry-Gating Cell - Baseline (carry-out connected directly to CLA1, no gating)
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+.include "../../cla4_blocks.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Input signals - identical to the gated testbenches
+VCIN CIN 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 21.9n 0 22n 1.8 49.9n 1.8 50n 0 54.9n 0 55n 1.8 60n 1.8)
+
+* CLA1 operands: A = 1111, B = 0000, so the incoming carry propagates to every sum bit
+VHI hi 0 1.8
+
+* Carry-out driver - replica of the carry-block output stage (OR2 with WCN = 0.90u, WCP = 1.80u)
+XDRV CIN 0 CO vdd OR2 Wn=0.90u Wp=1.80u
+
+* CLA1 - carry-out connected directly to the carry input
+XCLA hi hi hi hi 0 0 0 0 CO S0 S1 S2 S3 C4 vdd CLA4
+
+* Output loads - specified Wp/Wn = 20λ/10λ inverter
+XL0 S0 SB0 vdd LOAD_INV
+XL1 S1 SB1 vdd LOAD_INV
+XL2 S2 SB2 vdd LOAD_INV
+XL3 S3 SB3 vdd LOAD_INV
+
+.control
+    tran 1p 20n
+
+    * Carry to MSB sum delay of CLA1 (CIN -> S3)
+    meas tran tb_r TRIG v(CIN) VAL=0.9 RISE=1 TD=4n TARG v(S3) VAL=0.9 FALL=1 TD=4n
+    meas tran tb_f TRIG v(CIN) VAL=0.9 FALL=1 TD=14n TARG v(S3) VAL=0.9 RISE=1 TD=14n
+    let tbase = max(tb_r,tb_f)
+
+    * Average power with the same carry activity as the gated testbenches
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=2n TO=20n
+
+    * Convert units
+    let tb_r_ps = tb_r*1e12
+    let tb_f_ps = tb_f*1e12
+    let tbase_ps = tbase*1e12
+    let pavg_uW = pavg*1e6
+
+    print tb_r_ps
+    print tb_f_ps
+    print tbase_ps
+    print pavg_uW
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Part II Q4 - Baseline Carry Path into CLA1'
+    plot v(CIN) v(CO)+2 v(S3)+4
+.endc
+
+.end

@@ -1,0 +1,20 @@
+* SPICE3 file created from or2.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 A_bar A gnd Gnd nfet w=9 l=2
++  ad=45 pd=28 as=185 ps=104
+M1001 B_bar B gnd Gnd nfet w=9 l=2
++  ad=45 pd=28 as=0 ps=0
+M1002 B_bar B vdd vdd pfet w=23 l=2
++  ad=115 pd=56 as=460 ps=224
+M1003 Y A_bar vdd vdd pfet w=23 l=2
++  ad=230 pd=66 as=0 ps=0
+M1004 vdd B_bar Y vdd pfet w=23 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 a_51_35# A_bar gnd Gnd nfet w=19 l=2
++  ad=190 pd=58 as=0 ps=0
+M1006 Y B_bar a_51_35# Gnd nfet w=19 l=2
++  ad=95 pd=48 as=0 ps=0
+M1007 A_bar A vdd vdd pfet w=23 l=2
++  ad=115 pd=56 as=0 ps=0

@@ -1,0 +1,145 @@
+* Multi-input NAND Carry Network - Optimisation
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Initial transistor widths
+.param WCN=0.90u
+.param WCP=1.80u
+
+* Input bit waveforms
+VP0 P0 0 1.8
+VP1 P1 0 1.8
+VP2 P2 0 1.8
+VP3 P3 0 1.8
+
+VG0 G0 0 0
+VG1 G1 0 0
+VG2 G2 0 0
+VG3 G3 0 0
+
+VC0 C0 0 PWL(0 0 9.9n 0 10n 1.8 24.9n 1.8 25n 0 40n 0)
+
+* Carry C1 = G0 + P0*C0
+XAND_C1 P0 C0 T10 vdd AND2
+XOR_C1 G0 T10 C1 vdd OR2 Wn={WCN} Wp={WCP}
+
+* Carry C2 = G1 + P1*G0 + P1*P0*C0
+XAND_C2_1 P1 G0 T20 vdd AND2
+XAND_C2_2 P1 P0 T21 vdd AND2
+XAND_C2_3 T21 C0 T22 vdd AND2
+
+XINV_C2_1 G1 NG1 vdd INV_PARAM
+XINV_C2_2 T20 NT20 vdd INV_PARAM
+XINV_C2_3 T22 NT22 vdd INV_PARAM
+
+XNAND_C2 NG1 NT20 NT22 C2 vdd NAND3 Wn={WCN} Wp={WCP}
+
+* Carry C3 = G2 + P2*G1 + P2*P1*G0 + P2*P1*P0*C0
+XAND_C3_1 P2 G1 T30 vdd AND2
+XAND_C3_2 P2 P1 T31 vdd AND2
+XAND_C3_3 T31 G0 T32 vdd AND2
+XAND_C3_4 T31 P0 T33 vdd AND2
+XAND_C3_5 T33 C0 T34 vdd AND2
+
+XINV_C3_1 G2 NG2 vdd INV_PARAM
+XINV_C3_2 T30 NT30 vdd INV_PARAM
+XINV_C3_3 T32 NT32 vdd INV_PARAM
+XINV_C3_4 T34 NT34 vdd INV_PARAM
+
+XNAND_C3 NG2 NT30 NT32 NT34 C3 vdd NAND4 Wn={WCN} Wp={WCP}
+
+* Carry C4 = G3 + P3*G2 + P3*P2*G1 + P3*P2*P1*G0 + P3*P2*P1*P0*C0
+XAND_C4_1 P3 G2 T40 vdd AND2
+XAND_C4_2 P3 P2 T41 vdd AND2
+XAND_C4_3 T41 G1 T42 vdd AND2
+XAND_C4_4 T41 P1 T43 vdd AND2
+XAND_C4_5 T43 G0 T44 vdd AND2
+XAND_C4_6 T43 P0 T45 vdd AND2
+XAND_C4_7 T45 C0 T46 vdd AND2
+
+XINV_C4_1 G3 NG3 vdd INV_PARAM
+XINV_C4_2 T40 NT40 vdd INV_PARAM
+XINV_C4_3 T42 NT42 vdd INV_PARAM
+XINV_C4_4 T44 NT44 vdd INV_PARAM
+XINV_C4_5 T46 NT46 vdd INV_PARAM
+
+XNAND_C4 NG3 NT40 NT42 NT44 NT46 C4 vdd NAND5 Wn={WCN} Wp={WCP}
+
+* Output loads
+CL1 C1 0 1f
+CL2 C2 0 1f
+CL3 C3 0 1f
+CL4 C4 0 1f
+
+.control
+    * Create CSV file
+    echo WCN_um,WCP_um,C1_rise_ps,C1_fall_ps,C2_rise_ps,C2_fall_ps,C3_rise_ps,C3_fall_ps,C4_rise_ps,C4_fall_ps,Pavg_uW > carry_multiinput_nand_sweep.csv
+
+    * Sweep NAND NMOS width
+    let j = 0
+    while j < 5
+        let wcn_um = 0.90 + 0.27*j
+        let wcn = wcn_um*1e-6
+
+        * Sweep NAND PMOS width
+        let k = 0
+        while k < 5
+            let wcp_um = 1.80 + 0.54*k
+            let wcp = wcp_um*1e-6
+
+            * Apply new widths
+            alterparam WCN = $&wcn
+            alterparam WCP = $&wcp
+
+            reset
+
+            tran 1p 40n
+
+            * C1 propagation delays
+            meas tran tc1_rise TRIG v(C0) VAL=0.9 RISE=1 TARG v(C1) VAL=0.9 RISE=1
+            meas tran tc1_fall TRIG v(C0) VAL=0.9 FALL=1 TARG v(C1) VAL=0.9 FALL=1
+
+            * C2 propagation delays
+            meas tran tc2_rise TRIG v(C0) VAL=0.9 RISE=1 TARG v(C2) VAL=0.9 RISE=1
+            meas tran tc2_fall TRIG v(C0) VAL=0.9 FALL=1 TARG v(C2) VAL=0.9 FALL=1
+
+            * C3 propagation delays
+            meas tran tc3_rise TRIG v(C0) VAL=0.9 RISE=1 TARG v(C3) VAL=0.9 RISE=1
+            meas tran tc3_fall TRIG v(C0) VAL=0.9 FALL=1 TARG v(C3) VAL=0.9 FALL=1
+
+            * C4 propagation delays
+            meas tran tc4_rise TRIG v(C0) VAL=0.9 RISE=1 TARG v(C4) VAL=0.9 RISE=1
+            meas tran tc4_fall TRIG v(C0) VAL=0.9 FALL=1 TARG v(C4) VAL=0.9 FALL=1
+
+            * Average power
+            let pwr = -v(vdd)*i(VDD)
+            meas tran pavg AVG pwr FROM=2.05n TO=37.05n
+
+            * Convert units
+            let tc1_rise_ps = tc1_rise*1e12
+            let tc1_fall_ps = tc1_fall*1e12
+            let tc2_rise_ps = tc2_rise*1e12
+            let tc2_fall_ps = tc2_fall*1e12
+            let tc3_rise_ps = tc3_rise*1e12
+            let tc3_fall_ps = tc3_fall*1e12
+            let tc4_rise_ps = tc4_rise*1e12
+            let tc4_fall_ps = tc4_fall*1e12
+            let pavg_uW = pavg*1e6
+
+            * Store results in CSV
+            echo $&wcn_um,$&wcp_um,$&tc1_rise_ps,$&tc1_fall_ps,$&tc2_rise_ps,$&tc2_fall_ps,$&tc3_rise_ps,$&tc3_fall_ps,$&tc4_rise_ps,$&tc4_fall_ps,$&pavg_uW >> carry_multiinput_nand_sweep.csv
+
+            let k = k + 1
+        end
+
+        let j = j + 1
+    end
+.endc
+
+.end

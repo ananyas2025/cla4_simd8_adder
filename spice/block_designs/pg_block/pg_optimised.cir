@@ -1,0 +1,75 @@
+* P/G Block - Optimised Design
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+
+.temp 27
+* Power Supply
+VDD vdd 0 1.8
+
+* Optimised transistor widths
+.param WXP=0.45u
+.param WXN=0.27u
+
+.param WGP=3.06u
+.param WGN=1.80u
+.param WIP=1.80u
+.param WIN=0.90u
+
+* Input bit waveforms
+VA0 A0 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 0 14.9n 0 15n 1.8 20n 1.8 20.1n 0 25n 0 25.1n 1.8 30n 1.8 30.1n 0 35n 0 35.1n 1.8 40n 1.8)
+VB0 B0 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 20n 1.8 20.1n 0 25n 0 25.1n 0 30n 0 30.1n 1.8 35n 1.8 35.1n 1.8 40n 1.8)
+
+VA1 A1 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 0 14.9n 0 15n 1.8 20n 1.8 20.1n 0 25n 0 25.1n 1.8 30n 1.8 30.1n 0 35n 0 35.1n 1.8 40n 1.8)
+VB1 B1 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 20n 1.8 20.1n 0 25n 0 25.1n 0 30n 0 30.1n 1.8 35n 1.8 35.1n 1.8 40n 1.8)
+
+VA2 A2 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 0 14.9n 0 15n 1.8 20n 1.8 20.1n 0 25n 0 25.1n 1.8 30n 1.8 30.1n 0 35n 0 35.1n 1.8 40n 1.8)
+VB2 B2 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 20n 1.8 20.1n 0 25n 0 25.1n 0 30n 0 30.1n 1.8 35n 1.8 35.1n 1.8 40n 1.8)
+
+VA3 A3 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 0 14.9n 0 15n 1.8 20n 1.8 20.1n 0 25n 0 25.1n 1.8 30n 1.8 30.1n 0 35n 0 35.1n 1.8 40n 1.8)
+VB3 B3 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 20n 1.8 20.1n 0 25n 0 25.1n 0 30n 0 30.1n 1.8 35n 1.8 35.1n 1.8 40n 1.8)
+
+* Propagate block - optimised XOR2
+XP0 A0 B0 P0 vdd XOR2 Wn={WXN} Wp={WXP}
+XP1 A1 B1 P1 vdd XOR2 Wn={WXN} Wp={WXP}
+XP2 A2 B2 P2 vdd XOR2 Wn={WXN} Wp={WXP}
+XP3 A3 B3 P3 vdd XOR2 Wn={WXN} Wp={WXP}
+
+* Generate block - optimised NAND2 + inverter AND2
+XA0 A0 B0 G0 vdd AND2 Wn={WGN} Wp={WGP} Wni={WIN} Wpi={WIP}
+XA1 A1 B1 G1 vdd AND2 Wn={WGN} Wp={WGP} Wni={WIN} Wpi={WIP}
+XA2 A2 B2 G2 vdd AND2 Wn={WGN} Wp={WGP} Wni={WIN} Wpi={WIP}
+XA3 A3 B3 G3 vdd AND2 Wn={WGN} Wp={WGP} Wni={WIN} Wpi={WIP}
+
+* Output loads
+CP0 P0 0 1f
+CP1 P1 0 1f
+CP2 P2 0 1f
+CP3 P3 0 1f
+
+CG0 G0 0 1f
+CG1 G1 0 1f
+CG2 G2 0 1f
+CG3 G3 0 1f
+
+.control
+    tran 1p 40n
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms of P/G Block (Bit 0)'
+    plot v(A0) v(B0)+2 v(P0)+4 v(G0)+6
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms of P/G Block (Bit 1)'
+    plot v(A1) v(B1)+2 v(P1)+4 v(G1)+6
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms of P/G Block (Bit 2)'
+    plot v(A2) v(B2)+2 v(P2)+4 v(G2)+6
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms of P/G Block (Bit 3)'
+    plot v(A3) v(B3)+2 v(P3)+4 v(G3)+6
+.endc
+
+.end

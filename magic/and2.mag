@@ -1,0 +1,64 @@
+magic
+tech scmos
+timestamp 1796139575
+<< nwell >>
+rect 0 0 56 53
+<< ntransistor >>
+rect 11 -58 13 -39
+rect 43 -58 45 -39
+<< ptransistor >>
+rect 11 6 13 39
+rect 43 6 45 39
+<< ndiffusion >>
+rect 10 -58 11 -39
+rect 13 -58 43 -39
+rect 45 -58 46 -39
+<< pdiffusion >>
+rect 10 6 11 39
+rect 13 6 26 39
+rect 32 6 43 39
+rect 45 6 46 39
+<< ndcontact >>
+rect 6 -58 10 -39
+rect 46 -58 50 -39
+<< pdcontact >>
+rect 6 6 10 39
+rect 26 6 32 39
+rect 46 6 50 39
+<< nsubstratencontact >>
+rect 6 45 10 49
+<< polysilicon >>
+rect 11 39 13 42
+rect 43 39 45 42
+rect 11 -39 13 6
+rect 43 -39 45 6
+rect 11 -64 13 -58
+rect 43 -64 45 -58
+<< polycontact >>
+rect 7 -13 11 -9
+rect 45 -5 49 -1
+<< metal1 >>
+rect 0 45 6 49
+rect 10 45 62 49
+rect 6 39 10 45
+rect 46 39 50 45
+rect 59 30 62 45
+rect 59 26 64 30
+rect 4 -13 7 -9
+rect 26 -11 32 6
+rect 49 -5 52 -1
+rect 26 -15 76 -11
+rect 26 -16 50 -15
+rect 46 -39 50 -16
+rect 56 -35 64 -32
+rect 6 -71 10 -58
+rect 56 -71 59 -35
+rect 0 -75 59 -71
+use inverter  inverter_0
+timestamp 1796136335
+transform 1 0 64 0 1 -9
+box 0 -26 25 42
+<< labels >>
+rlabel metal1 45 -5 52 -1 1 B
+rlabel metal1 4 -13 11 -9 1 A
+<< end >>

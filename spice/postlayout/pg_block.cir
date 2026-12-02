@@ -1,0 +1,169 @@
+* P/G Block - Post-Layout Characterisation
+
+.option scale=0.09u
+
+.include "../TSMC_180nm.txt"
+.include "../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Input bit waveforms
+VA0 A0 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB0 B0 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VA1 A1 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB1 B1 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VA2 A2 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB2 B2 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VA3 A3 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB3 B3 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+* MAGIC-extracted P/G block circuit
+M1000 xor2_0/A_bar A0 vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=1944 ps=940
+M1001 xor2_0/A_bar A0 inverter_7/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=824 ps=452
+M1002 P0 A0 B0 vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1003 B0 xor2_0/A_bar P0 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1004 xor2_0/B_bar xor2_0/A_bar P0 vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1005 P0 A0 xor2_0/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1006 xor2_0/B_bar B0 vdd vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1007 xor2_0/B_bar B0 inverter_7/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1008 P1 A1 B1 vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1009 B1 xor2_1/A_bar P1 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1010 xor2_1/B_bar xor2_1/A_bar P1 vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1011 P1 A1 xor2_1/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1012 xor2_1/A_bar A1 vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1013 xor2_1/A_bar A1 inverter_7/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1014 P2 A2 B2 vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1015 B2 xor2_2/A_bar P2 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1016 xor2_2/B_bar xor2_2/A_bar P2 vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1017 P2 A2 xor2_2/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1018 xor2_1/B_bar B1 vdd vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1019 xor2_1/B_bar B1 inverter_7/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1020 P3 A3 B3 vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1021 B3 xor2_3/A_bar P3 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1022 xor2_3/B_bar xor2_3/A_bar P3 vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1023 P3 A3 xor2_3/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1024 xor2_2/A_bar A2 vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1025 xor2_2/A_bar A2 inverter_7/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1026 xor2_2/B_bar B2 vdd vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1027 xor2_2/B_bar B2 inverter_7/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1028 xor2_3/B_bar B3 vdd vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1029 xor2_3/B_bar B3 inverter_7/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1030 xor2_3/A_bar A3 vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1031 xor2_3/A_bar A3 inverter_7/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1032 G0 and2_0/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1033 G0 and2_0/inverter_0/in inverter_7/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1034 and2_0/inverter_0/in B0 and2_0/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1035 and2_0/inverter_0/in A0 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1036 and2_0/a_13_n58# A0 inverter_7/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1037 vdd B0 and2_0/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1038 G1 and2_1/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1039 G1 and2_1/inverter_0/in inverter_7/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1040 and2_1/inverter_0/in B1 and2_1/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1041 and2_1/inverter_0/in A1 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1042 and2_1/a_13_n58# A1 inverter_7/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1043 vdd B1 and2_1/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1044 G2 and2_2/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1045 G2 and2_2/inverter_0/in inverter_7/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1046 and2_2/inverter_0/in B2 and2_2/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1047 and2_2/inverter_0/in A2 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1048 and2_2/a_13_n58# A2 inverter_7/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1049 vdd B2 and2_2/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1050 G3 and2_3/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1051 G3 and2_3/inverter_0/in inverter_7/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1052 and2_3/inverter_0/in B3 and2_3/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1053 and2_3/inverter_0/in A3 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1054 and2_3/a_13_n58# A3 inverter_7/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1055 vdd B3 and2_3/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+C0 A2 B2 7.29fF
+C1 B3 A3 9.85fF
+C2 A0 inverter_7/gnd 2.31fF
+C3 A0 B0 2.08fF
+C4 A1 B1 4.66fF
+C5 A2 B1 4.77fF
+C6 B2 A3 7.60fF
+C7 B0 A1 2.24fF
+C8 xor2_3/B_bar Gnd 2.34fF
+C9 xor2_2/B_bar Gnd 2.34fF
+C10 xor2_1/B_bar Gnd 2.34fF
+C11 xor2_0/B_bar Gnd 3.06fF
+C12 inverter_7/gnd Gnd 3.33fF
+C13 vdd Gnd 35.26fF
+
+* Ground of the extracted block
+Vss inverter_7/gnd 0 0
+
+* Output loads
+CP0 P0 0 1f
+CP1 P1 0 1f
+CP2 P2 0 1f
+CP3 P3 0 1f
+
+CG0 G0 0 1f
+CG1 G1 0 1f
+CG2 G2 0 1f
+CG3 G3 0 1f
+
+.control
+    tran 1p 40n
+
+    * P propagation delays
+    meas tran tpLH_Brise TRIG v(B0) VAL=0.9 RISE=1 TD=4n TARG v(P0) VAL=0.9 RISE=1 TD=4n
+    meas tran tpHL_Arise TRIG v(A0) VAL=0.9 RISE=1 TD=9n TARG v(P0) VAL=0.9 FALL=1 TD=9n
+    meas tran tpLH_Bfall TRIG v(B0) VAL=0.9 FALL=1 TD=14n TARG v(P0) VAL=0.9 RISE=1 TD=14n
+    meas tran tpHL_Afall TRIG v(A0) VAL=0.9 FALL=1 TD=19n TARG v(P0) VAL=0.9 FALL=1 TD=19n
+    meas tran tpHL_Brise TRIG v(B0) VAL=0.9 RISE=1 TD=24n TARG v(P0) VAL=0.9 FALL=1 TD=24n
+    meas tran tpLH_Afall TRIG v(A0) VAL=0.9 FALL=1 TD=29n TARG v(P0) VAL=0.9 RISE=1 TD=29n
+    meas tran tpHL_Bfall TRIG v(B0) VAL=0.9 FALL=1 TD=34n TARG v(P0) VAL=0.9 FALL=1 TD=34n
+    meas tran tpLH_Arise TRIG v(A0) VAL=0.9 RISE=1 TD=21n TARG v(P0) VAL=0.9 RISE=1 TD=21n
+
+    * G propagation delays
+    meas tran tgLH_Arise TRIG v(A0) VAL=0.9 RISE=1 TD=9n TARG v(G0) VAL=0.9 RISE=1 TD=9n
+    meas tran tgHL_Bfall TRIG v(B0) VAL=0.9 FALL=1 TD=14n TARG v(G0) VAL=0.9 FALL=1 TD=14n
+    meas tran tgLH_Brise TRIG v(B0) VAL=0.9 RISE=1 TD=24n TARG v(G0) VAL=0.9 RISE=1 TD=24n
+    meas tran tgHL_Afall TRIG v(A0) VAL=0.9 FALL=1 TD=29n TARG v(G0) VAL=0.9 FALL=1 TD=29n
+
+    * Worst-case P delay
+    let p1 = max(tpLH_Brise,tpHL_Arise)
+    let p2 = max(tpLH_Bfall,tpHL_Afall)
+    let p3 = max(tpHL_Brise,tpLH_Afall)
+    let p4 = max(tpHL_Bfall,tpLH_Arise)
+    let pworst = max(max(p1,p2),max(p3,p4))
+
+    * Worst-case G delay
+    let g1 = max(tgLH_Arise,tgHL_Bfall)
+    let g2 = max(tgLH_Brise,tgHL_Afall)
+    let gworst = max(g1,g2)
+
+    * Worst-case P/G delay
+    let pgworst = max(pworst,gworst)
+
+    * Average power
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=2.05n TO=37.05n
+
+    * Convert units
+    let pworst_ps = pworst*1e12
+    let gworst_ps = gworst*1e12
+    let pgworst_ps = pgworst*1e12
+    let pavg_uW = pavg*1e6
+
+    print pworst_ps gworst_ps pgworst_ps pavg_uW
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout Output Waveforms of P/G Block (Bit 0)'
+    plot v(A0) v(B0)+2 v(P0)+4 v(G0)+6
+.endc
+
+.end

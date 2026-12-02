@@ -1,0 +1,91 @@
+* Carry-Gating Cell - Optimised Static CMOS Design
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+.include "../../cla4_blocks.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Optimised transistor widths
+.param WGN=0.90u
+.param WGP=1.80u
+.param WGIN=1.80u
+.param WGIP=3.60u
+
+* Input signals
+VCIN CIN 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 21.9n 0 22n 1.8 49.9n 1.8 50n 0 54.9n 0 55n 1.8 60n 1.8)
+VMODE MODE 0 PWL(0 0 24.9n 0 25n 1.8 34.9n 1.8 35n 0 44.9n 0 45n 1.8 60n 1.8)
+
+* CLA1 operands: A = 1111, B = 0000, so the incoming carry propagates to every sum bit
+VHI hi 0 1.8
+
+* Carry-out driver - replica of the carry-block output stage (OR2 with WCN = 0.90u, WCP = 1.80u)
+XDRV CIN 0 CO vdd OR2 Wn=0.90u Wp=1.80u
+
+* Static carry-gating cell
+XGATE CO MODE CI vdd CGATE_STATIC Wn={WGN} Wp={WGP} Wni={WGIN} Wpi={WGIP}
+
+* CLA1
+XCLA hi hi hi hi 0 0 0 0 CI S0 S1 S2 S3 C4 vdd CLA4
+
+* Output loads - specified Wp/Wn = 20λ/10λ inverter
+XL0 S0 SB0 vdd LOAD_INV
+XL1 S1 SB1 vdd LOAD_INV
+XL2 S2 SB2 vdd LOAD_INV
+XL3 S3 SB3 vdd LOAD_INV
+
+.control
+    tran 1p 60n
+
+    * Gating cell delay (COUT0 -> CIN1)
+    meas tran tgate_rise TRIG v(CO) VAL=0.9 RISE=1 TD=4n TARG v(CI) VAL=0.9 RISE=1 TD=4n
+    meas tran tgate_fall TRIG v(CO) VAL=0.9 FALL=1 TD=14n TARG v(CI) VAL=0.9 FALL=1 TD=14n
+
+    * Carry to MSB sum delay of CLA1 (CIN -> S3)
+    meas tran tp_r TRIG v(CIN) VAL=0.9 RISE=1 TD=4n TARG v(S3) VAL=0.9 FALL=1 TD=4n
+    meas tran tp_f TRIG v(CIN) VAL=0.9 FALL=1 TD=14n TARG v(S3) VAL=0.9 RISE=1 TD=14n
+
+    * MODE -> CIN1 delay
+    meas tran tmode_fall TRIG v(MODE) VAL=0.9 RISE=1 TD=24n TARG v(CI) VAL=0.9 FALL=1 TD=24n
+    meas tran tmode_rise TRIG v(MODE) VAL=0.9 FALL=1 TD=34n TARG v(CI) VAL=0.9 RISE=1 TD=34n
+
+    * Isolation check in MODE = 1
+    meas tran ci_max MAX v(CI) FROM=46n TO=60n
+
+    * Average power in MODE = 0
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=2n TO=20n
+
+    * Convert units
+    let tgate_rise_ps = tgate_rise*1e12
+    let tgate_fall_ps = tgate_fall*1e12
+    let tgate_worst_ps = max(tgate_rise_ps,tgate_fall_ps)
+    let tpath_worst_ps = max(tp_r,tp_f)*1e12
+    let tmode_fall_ps = tmode_fall*1e12
+    let tmode_rise_ps = tmode_rise*1e12
+    let pavg_uW = pavg*1e6
+
+    print tgate_rise_ps
+    print tgate_fall_ps
+    print tgate_worst_ps
+    print tpath_worst_ps
+    print tmode_fall_ps
+    print tmode_rise_ps
+    print ci_max
+    print pavg_uW
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Part II Q2 - Output Waveforms of Carry-Gating Cell'
+    plot v(MODE) v(CO)+2 v(CI)+4 v(S3)+6
+.endc
+
+.end

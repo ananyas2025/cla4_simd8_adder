@@ -1,0 +1,45 @@
+* AND2 Gate - Post-Layout Verification
+
+.option scale=0.09u
+.temp 27
+
+.include "../TSMC_180nm.txt"
+
+* MAGIC-extracted AND2 circuit
+M1000 inverter_0/out inverter_0/in inverter_0/vdd inverter_0/vdd cmosp w=23 l=2 ad=115 pd=56 as=256 ps=123
+M1001 inverter_0/out inverter_0/in inverter_0/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=116 ps=57
+M1002 inverter_0/in B a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1003 inverter_0/in A inverter_0/vdd inverter_0/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1004 a_13_n58# A inverter_0/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1005 inverter_0/vdd B inverter_0/in inverter_0/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+C0 inverter_0/vdd Gnd 4.06fF
+
+* Power Supply
+Vdd inverter_0/vdd 0 DC 1.8
+Vss inverter_0/gnd 0 DC 0
+
+* Input signals
+VA A 0 PULSE(0 1.8 20n 50p 50p 20n 40n)
+VB B 0 PULSE(0 1.8 10n 50p 50p 10n 20n)
+
+* Output load
+Cload inverter_0/out 0 10f
+
+.tran 10p 40n
+
+.control
+    set noinit
+    set brief
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    run
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout AND2 Gate'
+    plot V(A)+4 V(B)+2 V(inverter_0/out)
+.endc
+
+.end

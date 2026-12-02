@@ -1,0 +1,739 @@
+* SIMD-Reconfigurable 8-bit Adder - Post-Layout Verification
+
+.option scale=0.09u
+.temp 27
+
+.include "../TSMC_180nm.txt"
+
+* MAGIC-extracted SIMD-Reconfigurable 8-bit adder circuit
+M1000 inverter_0/out MODE cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=23580 ps=11416
+M1001 inverter_0/out MODE cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=9965 ps=5360
+M1002 cla4_0/pg_block_0/xor2_0/A_bar A0 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1003 cla4_0/pg_block_0/xor2_0/A_bar A0 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1004 cla4_0/pg_block_0/P0 A0 B0 cla4_1/vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1005 B0 cla4_0/pg_block_0/xor2_0/A_bar cla4_0/pg_block_0/P0 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1006 cla4_0/pg_block_0/xor2_0/B_bar cla4_0/pg_block_0/xor2_0/A_bar cla4_0/pg_block_0/P0 cla4_1/vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1007 cla4_0/pg_block_0/P0 A0 cla4_0/pg_block_0/xor2_0/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1008 cla4_0/pg_block_0/xor2_0/B_bar B0 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1009 cla4_0/pg_block_0/xor2_0/B_bar B0 cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1010 cla4_0/pg_block_0/P1 A1 B1 cla4_1/vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1011 B1 cla4_0/pg_block_0/xor2_1/A_bar cla4_0/pg_block_0/P1 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1012 cla4_0/pg_block_0/xor2_1/B_bar cla4_0/pg_block_0/xor2_1/A_bar cla4_0/pg_block_0/P1 cla4_1/vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1013 cla4_0/pg_block_0/P1 A1 cla4_0/pg_block_0/xor2_1/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1014 cla4_0/pg_block_0/xor2_1/A_bar A1 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1015 cla4_0/pg_block_0/xor2_1/A_bar A1 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1016 cla4_0/pg_block_0/P2 A2 B2 cla4_1/vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1017 B2 cla4_0/pg_block_0/xor2_2/A_bar cla4_0/pg_block_0/P2 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1018 cla4_0/pg_block_0/xor2_2/B_bar cla4_0/pg_block_0/xor2_2/A_bar cla4_0/pg_block_0/P2 cla4_1/vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1019 cla4_0/pg_block_0/P2 A2 cla4_0/pg_block_0/xor2_2/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1020 cla4_0/pg_block_0/xor2_1/B_bar B1 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1021 cla4_0/pg_block_0/xor2_1/B_bar B1 cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1022 cla4_0/pg_block_0/P3 A3 B3 cla4_1/vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1023 B3 cla4_0/pg_block_0/xor2_3/A_bar cla4_0/pg_block_0/P3 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1024 cla4_0/pg_block_0/xor2_3/B_bar cla4_0/pg_block_0/xor2_3/A_bar cla4_0/pg_block_0/P3 cla4_1/vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1025 cla4_0/pg_block_0/P3 A3 cla4_0/pg_block_0/xor2_3/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1026 cla4_0/pg_block_0/xor2_2/A_bar A2 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1027 cla4_0/pg_block_0/xor2_2/A_bar A2 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1028 cla4_0/pg_block_0/xor2_2/B_bar B2 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1029 cla4_0/pg_block_0/xor2_2/B_bar B2 cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1030 cla4_0/pg_block_0/xor2_3/B_bar B3 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1031 cla4_0/pg_block_0/xor2_3/B_bar B3 cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1032 cla4_0/pg_block_0/xor2_3/A_bar A3 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1033 cla4_0/pg_block_0/xor2_3/A_bar A3 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1034 cla4_0/pg_block_0/G0 cla4_0/pg_block_0/and2_0/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1035 cla4_0/pg_block_0/G0 cla4_0/pg_block_0/and2_0/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1036 cla4_0/pg_block_0/and2_0/inverter_0/in B0 cla4_0/pg_block_0/and2_0/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1037 cla4_0/pg_block_0/and2_0/inverter_0/in A0 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1038 cla4_0/pg_block_0/and2_0/a_13_n58# A0 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1039 cla4_1/vdd B0 cla4_0/pg_block_0/and2_0/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1040 cla4_0/pg_block_0/G1 cla4_0/pg_block_0/and2_1/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1041 cla4_0/pg_block_0/G1 cla4_0/pg_block_0/and2_1/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1042 cla4_0/pg_block_0/and2_1/inverter_0/in B1 cla4_0/pg_block_0/and2_1/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1043 cla4_0/pg_block_0/and2_1/inverter_0/in A1 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1044 cla4_0/pg_block_0/and2_1/a_13_n58# A1 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1045 cla4_1/vdd B1 cla4_0/pg_block_0/and2_1/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1046 cla4_0/pg_block_0/G2 cla4_0/pg_block_0/and2_2/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1047 cla4_0/pg_block_0/G2 cla4_0/pg_block_0/and2_2/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1048 cla4_0/pg_block_0/and2_2/inverter_0/in B2 cla4_0/pg_block_0/and2_2/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1049 cla4_0/pg_block_0/and2_2/inverter_0/in A2 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1050 cla4_0/pg_block_0/and2_2/a_13_n58# A2 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1051 cla4_1/vdd B2 cla4_0/pg_block_0/and2_2/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1052 cla4_0/pg_block_0/G3 cla4_0/pg_block_0/and2_3/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1053 cla4_0/pg_block_0/G3 cla4_0/pg_block_0/and2_3/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1054 cla4_0/pg_block_0/and2_3/inverter_0/in B3 cla4_0/pg_block_0/and2_3/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1055 cla4_0/pg_block_0/and2_3/inverter_0/in A3 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1056 cla4_0/pg_block_0/and2_3/a_13_n58# A3 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1057 cla4_1/vdd B3 cla4_0/pg_block_0/and2_3/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1058 S0 cla4_0/pg_block_0/P0 CIN cla4_1/vdd cmosp w=4 l=2 ad=56 pd=36 as=24 ps=20
+M1059 CIN cla4_0/sum_block_0/xor2_sum_0/A_bar S0 Gnd cmosn w=4 l=2 ad=20 pd=18 as=52 ps=34
+M1060 cla4_0/sum_block_0/xor2_sum_0/B_bar cla4_0/sum_block_0/xor2_sum_0/A_bar S0 cla4_1/vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1061 cla4_1/vdd cla4_0/pg_block_0/P0 cla4_0/sum_block_0/xor2_sum_0/A_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1062 S0 cla4_0/pg_block_0/P0 cla4_0/sum_block_0/xor2_sum_0/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1063 cla4_1/gnd CIN cla4_0/sum_block_0/xor2_sum_0/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1064 cla4_1/gnd cla4_0/pg_block_0/P0 cla4_0/sum_block_0/xor2_sum_0/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1065 cla4_1/vdd CIN cla4_0/sum_block_0/xor2_sum_0/B_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1066 S1 cla4_0/pg_block_0/P1 cla4_0/sum_block_0/C1 cla4_1/vdd cmosp w=4 l=2 ad=56 pd=36 as=254 ps=86
+M1067 cla4_0/sum_block_0/C1 cla4_0/sum_block_0/xor2_sum_1/A_bar S1 Gnd cmosn w=4 l=2 ad=115 pd=66 as=52 ps=34
+M1068 cla4_0/sum_block_0/xor2_sum_1/B_bar cla4_0/sum_block_0/xor2_sum_1/A_bar S1 cla4_1/vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1069 cla4_1/vdd cla4_0/pg_block_0/P1 cla4_0/sum_block_0/xor2_sum_1/A_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1070 S1 cla4_0/pg_block_0/P1 cla4_0/sum_block_0/xor2_sum_1/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1071 cla4_1/gnd cla4_0/sum_block_0/C1 cla4_0/sum_block_0/xor2_sum_1/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1072 cla4_1/gnd cla4_0/pg_block_0/P1 cla4_0/sum_block_0/xor2_sum_1/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1073 cla4_1/vdd cla4_0/sum_block_0/C1 cla4_0/sum_block_0/xor2_sum_1/B_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1074 S2 cla4_0/pg_block_0/P2 cla4_0/sum_block_0/C2 cla4_1/vdd cmosp w=4 l=2 ad=56 pd=36 as=254 ps=86
+M1075 cla4_0/sum_block_0/C2 cla4_0/sum_block_0/xor2_sum_2/A_bar S2 Gnd cmosn w=4 l=2 ad=115 pd=66 as=52 ps=34
+M1076 cla4_0/sum_block_0/xor2_sum_2/B_bar cla4_0/sum_block_0/xor2_sum_2/A_bar S2 cla4_1/vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1077 cla4_1/vdd cla4_0/pg_block_0/P2 cla4_0/sum_block_0/xor2_sum_2/A_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1078 S2 cla4_0/pg_block_0/P2 cla4_0/sum_block_0/xor2_sum_2/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1079 cla4_1/gnd cla4_0/sum_block_0/C2 cla4_0/sum_block_0/xor2_sum_2/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1080 cla4_1/gnd cla4_0/pg_block_0/P2 cla4_0/sum_block_0/xor2_sum_2/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1081 cla4_1/vdd cla4_0/sum_block_0/C2 cla4_0/sum_block_0/xor2_sum_2/B_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1082 S3 cla4_0/pg_block_0/P3 cla4_0/sum_block_0/C3 cla4_1/vdd cmosp w=4 l=2 ad=56 pd=36 as=254 ps=86
+M1083 cla4_0/sum_block_0/C3 cla4_0/sum_block_0/xor2_sum_3/A_bar S3 Gnd cmosn w=4 l=2 ad=115 pd=66 as=52 ps=34
+M1084 cla4_0/sum_block_0/xor2_sum_3/B_bar cla4_0/sum_block_0/xor2_sum_3/A_bar S3 cla4_1/vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1085 cla4_1/vdd cla4_0/pg_block_0/P3 cla4_0/sum_block_0/xor2_sum_3/A_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1086 S3 cla4_0/pg_block_0/P3 cla4_0/sum_block_0/xor2_sum_3/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1087 cla4_1/gnd cla4_0/sum_block_0/C3 cla4_0/sum_block_0/xor2_sum_3/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1088 cla4_1/gnd cla4_0/pg_block_0/P3 cla4_0/sum_block_0/xor2_sum_3/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1089 cla4_1/vdd cla4_0/sum_block_0/C3 cla4_0/sum_block_0/xor2_sum_3/B_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1090 cla4_0/carry_block_0/or2_6/B cla4_0/carry_block_0/and2_9/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1091 cla4_0/carry_block_0/or2_6/B cla4_0/carry_block_0/and2_9/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1092 cla4_0/carry_block_0/and2_9/inverter_0/in cla4_0/pg_block_0/G2 cla4_0/carry_block_0/and2_9/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1093 cla4_0/carry_block_0/and2_9/inverter_0/in cla4_0/pg_block_0/P3 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1094 cla4_0/carry_block_0/and2_9/a_13_n58# cla4_0/pg_block_0/P3 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1095 cla4_1/vdd cla4_0/pg_block_0/G2 cla4_0/carry_block_0/and2_9/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1096 cla4_0/carry_block_0/or2_0/A_bar cla4_0/pg_block_0/G0 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1097 cla4_0/carry_block_0/or2_0/B_bar cla4_0/carry_block_0/or2_0/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1098 cla4_0/carry_block_0/or2_0/B_bar cla4_0/carry_block_0/or2_0/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1099 cla4_0/sum_block_0/C1 cla4_0/carry_block_0/or2_0/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1100 cla4_1/vdd cla4_0/carry_block_0/or2_0/B_bar cla4_0/sum_block_0/C1 cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1101 cla4_0/carry_block_0/or2_0/a_51_35# cla4_0/carry_block_0/or2_0/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1102 cla4_0/sum_block_0/C1 cla4_0/carry_block_0/or2_0/B_bar cla4_0/carry_block_0/or2_0/a_51_35# Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1103 cla4_0/carry_block_0/or2_0/A_bar cla4_0/pg_block_0/G0 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1104 cla4_0/carry_block_0/and2_12/A cla4_0/carry_block_0/and2_10/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1105 cla4_0/carry_block_0/and2_12/A cla4_0/carry_block_0/and2_10/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1106 cla4_0/carry_block_0/and2_10/inverter_0/in cla4_0/pg_block_0/P2 cla4_0/carry_block_0/and2_10/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1107 cla4_0/carry_block_0/and2_10/inverter_0/in cla4_0/pg_block_0/P3 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1108 cla4_0/carry_block_0/and2_10/a_13_n58# cla4_0/pg_block_0/P3 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1109 cla4_1/vdd cla4_0/pg_block_0/P2 cla4_0/carry_block_0/and2_10/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1110 cla4_0/carry_block_0/or2_1/A_bar cla4_0/pg_block_0/G1 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1111 cla4_0/carry_block_0/or2_1/B_bar cla4_0/carry_block_0/or2_1/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1112 cla4_0/carry_block_0/or2_1/B_bar cla4_0/carry_block_0/or2_1/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1113 cla4_0/carry_block_0/or2_2/A cla4_0/carry_block_0/or2_1/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1114 cla4_1/vdd cla4_0/carry_block_0/or2_1/B_bar cla4_0/carry_block_0/or2_2/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1115 cla4_0/carry_block_0/or2_1/a_51_35# cla4_0/carry_block_0/or2_1/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1116 cla4_0/carry_block_0/or2_2/A cla4_0/carry_block_0/or2_1/B_bar cla4_0/carry_block_0/or2_1/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1117 cla4_0/carry_block_0/or2_1/A_bar cla4_0/pg_block_0/G1 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1118 cla4_0/carry_block_0/or2_7/B cla4_0/carry_block_0/and2_11/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1119 cla4_0/carry_block_0/or2_7/B cla4_0/carry_block_0/and2_11/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1120 cla4_0/carry_block_0/and2_11/inverter_0/in cla4_0/pg_block_0/G1 cla4_0/carry_block_0/and2_11/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1121 cla4_0/carry_block_0/and2_11/inverter_0/in cla4_0/carry_block_0/and2_12/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1122 cla4_0/carry_block_0/and2_11/a_13_n58# cla4_0/carry_block_0/and2_12/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1123 cla4_1/vdd cla4_0/pg_block_0/G1 cla4_0/carry_block_0/and2_11/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1124 cla4_0/carry_block_0/or2_2/A_bar cla4_0/carry_block_0/or2_2/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1125 cla4_0/carry_block_0/or2_2/B_bar cla4_0/carry_block_0/or2_2/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1126 cla4_0/carry_block_0/or2_2/B_bar cla4_0/carry_block_0/or2_2/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1127 cla4_0/sum_block_0/C2 cla4_0/carry_block_0/or2_2/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1128 cla4_1/vdd cla4_0/carry_block_0/or2_2/B_bar cla4_0/sum_block_0/C2 cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1129 cla4_0/carry_block_0/or2_2/a_51_35# cla4_0/carry_block_0/or2_2/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1130 cla4_0/sum_block_0/C2 cla4_0/carry_block_0/or2_2/B_bar cla4_0/carry_block_0/or2_2/a_51_35# Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1131 cla4_0/carry_block_0/or2_2/A_bar cla4_0/carry_block_0/or2_2/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1132 cla4_0/carry_block_0/and2_14/A cla4_0/carry_block_0/and2_12/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1133 cla4_0/carry_block_0/and2_14/A cla4_0/carry_block_0/and2_12/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1134 cla4_0/carry_block_0/and2_12/inverter_0/in cla4_0/pg_block_0/P1 cla4_0/carry_block_0/and2_12/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1135 cla4_0/carry_block_0/and2_12/inverter_0/in cla4_0/carry_block_0/and2_12/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1136 cla4_0/carry_block_0/and2_12/a_13_n58# cla4_0/carry_block_0/and2_12/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1137 cla4_1/vdd cla4_0/pg_block_0/P1 cla4_0/carry_block_0/and2_12/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1138 cla4_0/carry_block_0/or2_3/A_bar cla4_0/pg_block_0/G2 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1139 cla4_0/carry_block_0/or2_3/B_bar cla4_0/carry_block_0/or2_3/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1140 cla4_0/carry_block_0/or2_3/B_bar cla4_0/carry_block_0/or2_3/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1141 cla4_0/carry_block_0/or2_4/A cla4_0/carry_block_0/or2_3/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1142 cla4_1/vdd cla4_0/carry_block_0/or2_3/B_bar cla4_0/carry_block_0/or2_4/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1143 cla4_0/carry_block_0/or2_3/a_51_35# cla4_0/carry_block_0/or2_3/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1144 cla4_0/carry_block_0/or2_4/A cla4_0/carry_block_0/or2_3/B_bar cla4_0/carry_block_0/or2_3/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1145 cla4_0/carry_block_0/or2_3/A_bar cla4_0/pg_block_0/G2 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1146 cla4_0/carry_block_0/or2_8/B cla4_0/carry_block_0/and2_13/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1147 cla4_0/carry_block_0/or2_8/B cla4_0/carry_block_0/and2_13/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1148 cla4_0/carry_block_0/and2_13/inverter_0/in cla4_0/pg_block_0/G0 cla4_0/carry_block_0/and2_13/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1149 cla4_0/carry_block_0/and2_13/inverter_0/in cla4_0/carry_block_0/and2_14/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1150 cla4_0/carry_block_0/and2_13/a_13_n58# cla4_0/carry_block_0/and2_14/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1151 cla4_1/vdd cla4_0/pg_block_0/G0 cla4_0/carry_block_0/and2_13/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1152 cla4_0/carry_block_0/or2_5/A_bar cla4_0/carry_block_0/or2_5/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1153 cla4_0/carry_block_0/or2_5/B_bar cla4_0/carry_block_0/or2_5/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1154 cla4_0/carry_block_0/or2_5/B_bar cla4_0/carry_block_0/or2_5/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1155 cla4_0/sum_block_0/C3 cla4_0/carry_block_0/or2_5/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1156 cla4_1/vdd cla4_0/carry_block_0/or2_5/B_bar cla4_0/sum_block_0/C3 cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1157 cla4_0/carry_block_0/or2_5/a_51_35# cla4_0/carry_block_0/or2_5/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1158 cla4_0/sum_block_0/C3 cla4_0/carry_block_0/or2_5/B_bar cla4_0/carry_block_0/or2_5/a_51_35# Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1159 cla4_0/carry_block_0/or2_5/A_bar cla4_0/carry_block_0/or2_5/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1160 cla4_0/carry_block_0/or2_4/A_bar cla4_0/carry_block_0/or2_4/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1161 cla4_0/carry_block_0/or2_4/B_bar cla4_0/carry_block_0/or2_4/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1162 cla4_0/carry_block_0/or2_4/B_bar cla4_0/carry_block_0/or2_4/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1163 cla4_0/carry_block_0/or2_5/A cla4_0/carry_block_0/or2_4/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1164 cla4_1/vdd cla4_0/carry_block_0/or2_4/B_bar cla4_0/carry_block_0/or2_5/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1165 cla4_0/carry_block_0/or2_4/a_51_35# cla4_0/carry_block_0/or2_4/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1166 cla4_0/carry_block_0/or2_5/A cla4_0/carry_block_0/or2_4/B_bar cla4_0/carry_block_0/or2_4/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1167 cla4_0/carry_block_0/or2_4/A_bar cla4_0/carry_block_0/or2_4/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1168 cla4_0/carry_block_0/or2_6/A_bar cla4_0/pg_block_0/G3 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1169 cla4_0/carry_block_0/or2_6/B_bar cla4_0/carry_block_0/or2_6/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1170 cla4_0/carry_block_0/or2_6/B_bar cla4_0/carry_block_0/or2_6/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1171 cla4_0/carry_block_0/or2_7/A cla4_0/carry_block_0/or2_6/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1172 cla4_1/vdd cla4_0/carry_block_0/or2_6/B_bar cla4_0/carry_block_0/or2_7/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1173 cla4_0/carry_block_0/or2_6/a_51_35# cla4_0/carry_block_0/or2_6/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1174 cla4_0/carry_block_0/or2_7/A cla4_0/carry_block_0/or2_6/B_bar cla4_0/carry_block_0/or2_6/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1175 cla4_0/carry_block_0/or2_6/A_bar cla4_0/pg_block_0/G3 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1176 cla4_0/carry_block_0/and2_15/A cla4_0/carry_block_0/and2_14/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1177 cla4_0/carry_block_0/and2_15/A cla4_0/carry_block_0/and2_14/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1178 cla4_0/carry_block_0/and2_14/inverter_0/in cla4_0/pg_block_0/P0 cla4_0/carry_block_0/and2_14/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1179 cla4_0/carry_block_0/and2_14/inverter_0/in cla4_0/carry_block_0/and2_14/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1180 cla4_0/carry_block_0/and2_14/a_13_n58# cla4_0/carry_block_0/and2_14/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1181 cla4_1/vdd cla4_0/pg_block_0/P0 cla4_0/carry_block_0/and2_14/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1182 cla4_0/carry_block_0/or2_7/A_bar cla4_0/carry_block_0/or2_7/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1183 cla4_0/carry_block_0/or2_7/B_bar cla4_0/carry_block_0/or2_7/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1184 cla4_0/carry_block_0/or2_7/B_bar cla4_0/carry_block_0/or2_7/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1185 cla4_0/carry_block_0/or2_8/A cla4_0/carry_block_0/or2_7/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1186 cla4_1/vdd cla4_0/carry_block_0/or2_7/B_bar cla4_0/carry_block_0/or2_8/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1187 cla4_0/carry_block_0/or2_7/a_51_35# cla4_0/carry_block_0/or2_7/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1188 cla4_0/carry_block_0/or2_8/A cla4_0/carry_block_0/or2_7/B_bar cla4_0/carry_block_0/or2_7/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1189 cla4_0/carry_block_0/or2_7/A_bar cla4_0/carry_block_0/or2_7/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1190 cla4_0/carry_block_0/or2_9/B cla4_0/carry_block_0/and2_15/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1191 cla4_0/carry_block_0/or2_9/B cla4_0/carry_block_0/and2_15/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1192 cla4_0/carry_block_0/and2_15/inverter_0/in CIN cla4_0/carry_block_0/and2_15/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1193 cla4_0/carry_block_0/and2_15/inverter_0/in cla4_0/carry_block_0/and2_15/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1194 cla4_0/carry_block_0/and2_15/a_13_n58# cla4_0/carry_block_0/and2_15/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1195 cla4_1/vdd CIN cla4_0/carry_block_0/and2_15/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1196 cla4_0/carry_block_0/or2_8/A_bar cla4_0/carry_block_0/or2_8/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1197 cla4_0/carry_block_0/or2_8/B_bar cla4_0/carry_block_0/or2_8/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1198 cla4_0/carry_block_0/or2_8/B_bar cla4_0/carry_block_0/or2_8/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1199 cla4_0/carry_block_0/or2_9/A cla4_0/carry_block_0/or2_8/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1200 cla4_1/vdd cla4_0/carry_block_0/or2_8/B_bar cla4_0/carry_block_0/or2_9/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1201 cla4_0/carry_block_0/or2_8/a_51_35# cla4_0/carry_block_0/or2_8/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1202 cla4_0/carry_block_0/or2_9/A cla4_0/carry_block_0/or2_8/B_bar cla4_0/carry_block_0/or2_8/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1203 cla4_0/carry_block_0/or2_8/A_bar cla4_0/carry_block_0/or2_8/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1204 cla4_0/carry_block_0/or2_9/A_bar cla4_0/carry_block_0/or2_9/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1205 cla4_0/carry_block_0/or2_9/B_bar cla4_0/carry_block_0/or2_9/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1206 cla4_0/carry_block_0/or2_9/B_bar cla4_0/carry_block_0/or2_9/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1207 COUT0 cla4_0/carry_block_0/or2_9/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1208 cla4_1/vdd cla4_0/carry_block_0/or2_9/B_bar COUT0 cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1209 cla4_0/carry_block_0/or2_9/a_51_35# cla4_0/carry_block_0/or2_9/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1210 COUT0 cla4_0/carry_block_0/or2_9/B_bar cla4_0/carry_block_0/or2_9/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1211 cla4_0/carry_block_0/or2_9/A_bar cla4_0/carry_block_0/or2_9/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1212 cla4_0/carry_block_0/or2_0/B cla4_0/carry_block_0/and2_0/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1213 cla4_0/carry_block_0/or2_0/B cla4_0/carry_block_0/and2_0/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1214 cla4_0/carry_block_0/and2_0/inverter_0/in CIN cla4_0/carry_block_0/and2_0/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1215 cla4_0/carry_block_0/and2_0/inverter_0/in cla4_0/pg_block_0/P0 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1216 cla4_0/carry_block_0/and2_0/a_13_n58# cla4_0/pg_block_0/P0 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1217 cla4_1/vdd CIN cla4_0/carry_block_0/and2_0/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1218 cla4_0/carry_block_0/or2_1/B cla4_0/carry_block_0/and2_1/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1219 cla4_0/carry_block_0/or2_1/B cla4_0/carry_block_0/and2_1/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1220 cla4_0/carry_block_0/and2_1/inverter_0/in cla4_0/pg_block_0/G0 cla4_0/carry_block_0/and2_1/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1221 cla4_0/carry_block_0/and2_1/inverter_0/in cla4_0/pg_block_0/P1 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1222 cla4_0/carry_block_0/and2_1/a_13_n58# cla4_0/pg_block_0/P1 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1223 cla4_1/vdd cla4_0/pg_block_0/G0 cla4_0/carry_block_0/and2_1/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1224 cla4_0/carry_block_0/and2_3/A cla4_0/carry_block_0/and2_2/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1225 cla4_0/carry_block_0/and2_3/A cla4_0/carry_block_0/and2_2/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1226 cla4_0/carry_block_0/and2_2/inverter_0/in cla4_0/pg_block_0/P0 cla4_0/carry_block_0/and2_2/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1227 cla4_0/carry_block_0/and2_2/inverter_0/in cla4_0/pg_block_0/P1 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1228 cla4_0/carry_block_0/and2_2/a_13_n58# cla4_0/pg_block_0/P1 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1229 cla4_1/vdd cla4_0/pg_block_0/P0 cla4_0/carry_block_0/and2_2/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1230 cla4_0/carry_block_0/or2_3/B cla4_0/carry_block_0/and2_4/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1231 cla4_0/carry_block_0/or2_3/B cla4_0/carry_block_0/and2_4/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1232 cla4_0/carry_block_0/and2_4/inverter_0/in cla4_0/pg_block_0/G1 cla4_0/carry_block_0/and2_4/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1233 cla4_0/carry_block_0/and2_4/inverter_0/in cla4_0/pg_block_0/P2 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1234 cla4_0/carry_block_0/and2_4/a_13_n58# cla4_0/pg_block_0/P2 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1235 cla4_1/vdd cla4_0/pg_block_0/G1 cla4_0/carry_block_0/and2_4/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1236 cla4_0/carry_block_0/or2_2/B cla4_0/carry_block_0/and2_3/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1237 cla4_0/carry_block_0/or2_2/B cla4_0/carry_block_0/and2_3/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1238 cla4_0/carry_block_0/and2_3/inverter_0/in CIN cla4_0/carry_block_0/and2_3/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1239 cla4_0/carry_block_0/and2_3/inverter_0/in cla4_0/carry_block_0/and2_3/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1240 cla4_0/carry_block_0/and2_3/a_13_n58# cla4_0/carry_block_0/and2_3/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1241 cla4_1/vdd CIN cla4_0/carry_block_0/and2_3/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1242 cla4_0/carry_block_0/and2_7/A cla4_0/carry_block_0/and2_5/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1243 cla4_0/carry_block_0/and2_7/A cla4_0/carry_block_0/and2_5/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1244 cla4_0/carry_block_0/and2_5/inverter_0/in cla4_0/pg_block_0/P1 cla4_0/carry_block_0/and2_5/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1245 cla4_0/carry_block_0/and2_5/inverter_0/in cla4_0/pg_block_0/P2 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1246 cla4_0/carry_block_0/and2_5/a_13_n58# cla4_0/pg_block_0/P2 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1247 cla4_1/vdd cla4_0/pg_block_0/P1 cla4_0/carry_block_0/and2_5/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1248 cla4_0/carry_block_0/or2_4/B cla4_0/carry_block_0/and2_6/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1249 cla4_0/carry_block_0/or2_4/B cla4_0/carry_block_0/and2_6/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1250 cla4_0/carry_block_0/and2_6/inverter_0/in cla4_0/pg_block_0/G0 cla4_0/carry_block_0/and2_6/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1251 cla4_0/carry_block_0/and2_6/inverter_0/in cla4_0/carry_block_0/and2_7/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1252 cla4_0/carry_block_0/and2_6/a_13_n58# cla4_0/carry_block_0/and2_7/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1253 cla4_1/vdd cla4_0/pg_block_0/G0 cla4_0/carry_block_0/and2_6/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1254 cla4_0/carry_block_0/and2_8/A cla4_0/carry_block_0/and2_7/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1255 cla4_0/carry_block_0/and2_8/A cla4_0/carry_block_0/and2_7/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1256 cla4_0/carry_block_0/and2_7/inverter_0/in cla4_0/pg_block_0/P0 cla4_0/carry_block_0/and2_7/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1257 cla4_0/carry_block_0/and2_7/inverter_0/in cla4_0/carry_block_0/and2_7/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1258 cla4_0/carry_block_0/and2_7/a_13_n58# cla4_0/carry_block_0/and2_7/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1259 cla4_1/vdd cla4_0/pg_block_0/P0 cla4_0/carry_block_0/and2_7/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1260 cla4_0/carry_block_0/or2_5/B cla4_0/carry_block_0/and2_8/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1261 cla4_0/carry_block_0/or2_5/B cla4_0/carry_block_0/and2_8/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1262 cla4_0/carry_block_0/and2_8/inverter_0/in CIN cla4_0/carry_block_0/and2_8/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1263 cla4_0/carry_block_0/and2_8/inverter_0/in cla4_0/carry_block_0/and2_8/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1264 cla4_0/carry_block_0/and2_8/a_13_n58# cla4_0/carry_block_0/and2_8/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1265 cla4_1/vdd CIN cla4_0/carry_block_0/and2_8/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1266 cla4_1/pg_block_0/xor2_0/A_bar A4 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1267 cla4_1/pg_block_0/xor2_0/A_bar A4 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1268 cla4_1/pg_block_0/P0 A4 B4 cla4_1/vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1269 B4 cla4_1/pg_block_0/xor2_0/A_bar cla4_1/pg_block_0/P0 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1270 cla4_1/pg_block_0/xor2_0/B_bar cla4_1/pg_block_0/xor2_0/A_bar cla4_1/pg_block_0/P0 cla4_1/vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1271 cla4_1/pg_block_0/P0 A4 cla4_1/pg_block_0/xor2_0/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1272 cla4_1/pg_block_0/xor2_0/B_bar B4 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1273 cla4_1/pg_block_0/xor2_0/B_bar B4 cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1274 cla4_1/pg_block_0/P1 A5 B5 cla4_1/vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1275 B5 cla4_1/pg_block_0/xor2_1/A_bar cla4_1/pg_block_0/P1 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1276 cla4_1/pg_block_0/xor2_1/B_bar cla4_1/pg_block_0/xor2_1/A_bar cla4_1/pg_block_0/P1 cla4_1/vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1277 cla4_1/pg_block_0/P1 A5 cla4_1/pg_block_0/xor2_1/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1278 cla4_1/pg_block_0/xor2_1/A_bar A5 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1279 cla4_1/pg_block_0/xor2_1/A_bar A5 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1280 cla4_1/pg_block_0/P2 A6 B6 cla4_1/vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1281 B6 cla4_1/pg_block_0/xor2_2/A_bar cla4_1/pg_block_0/P2 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1282 cla4_1/pg_block_0/xor2_2/B_bar cla4_1/pg_block_0/xor2_2/A_bar cla4_1/pg_block_0/P2 cla4_1/vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1283 cla4_1/pg_block_0/P2 A6 cla4_1/pg_block_0/xor2_2/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1284 cla4_1/pg_block_0/xor2_1/B_bar B5 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1285 cla4_1/pg_block_0/xor2_1/B_bar B5 cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1286 cla4_1/pg_block_0/P3 A7 B7 cla4_1/vdd cmosp w=5 l=2 ad=165 pd=76 as=30 ps=22
+M1287 B7 cla4_1/pg_block_0/xor2_3/A_bar cla4_1/pg_block_0/P3 Gnd cmosn w=4 l=2 ad=24 pd=20 as=132 ps=74
+M1288 cla4_1/pg_block_0/xor2_3/B_bar cla4_1/pg_block_0/xor2_3/A_bar cla4_1/pg_block_0/P3 cla4_1/vdd cmosp w=5 l=2 ad=145 pd=78 as=0 ps=0
+M1289 cla4_1/pg_block_0/P3 A7 cla4_1/pg_block_0/xor2_3/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=69 ps=48
+M1290 cla4_1/pg_block_0/xor2_2/A_bar A6 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1291 cla4_1/pg_block_0/xor2_2/A_bar A6 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1292 cla4_1/pg_block_0/xor2_2/B_bar B6 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1293 cla4_1/pg_block_0/xor2_2/B_bar B6 cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1294 cla4_1/pg_block_0/xor2_3/B_bar B7 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1295 cla4_1/pg_block_0/xor2_3/B_bar B7 cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1296 cla4_1/pg_block_0/xor2_3/A_bar A7 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1297 cla4_1/pg_block_0/xor2_3/A_bar A7 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1298 cla4_1/pg_block_0/G0 cla4_1/pg_block_0/and2_0/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1299 cla4_1/pg_block_0/G0 cla4_1/pg_block_0/and2_0/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1300 cla4_1/pg_block_0/and2_0/inverter_0/in B4 cla4_1/pg_block_0/and2_0/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1301 cla4_1/pg_block_0/and2_0/inverter_0/in A4 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1302 cla4_1/pg_block_0/and2_0/a_13_n58# A4 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1303 cla4_1/vdd B4 cla4_1/pg_block_0/and2_0/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1304 cla4_1/pg_block_0/G1 cla4_1/pg_block_0/and2_1/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1305 cla4_1/pg_block_0/G1 cla4_1/pg_block_0/and2_1/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1306 cla4_1/pg_block_0/and2_1/inverter_0/in B5 cla4_1/pg_block_0/and2_1/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1307 cla4_1/pg_block_0/and2_1/inverter_0/in A5 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1308 cla4_1/pg_block_0/and2_1/a_13_n58# A5 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1309 cla4_1/vdd B5 cla4_1/pg_block_0/and2_1/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1310 cla4_1/pg_block_0/G2 cla4_1/pg_block_0/and2_2/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1311 cla4_1/pg_block_0/G2 cla4_1/pg_block_0/and2_2/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1312 cla4_1/pg_block_0/and2_2/inverter_0/in B6 cla4_1/pg_block_0/and2_2/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1313 cla4_1/pg_block_0/and2_2/inverter_0/in A6 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1314 cla4_1/pg_block_0/and2_2/a_13_n58# A6 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1315 cla4_1/vdd B6 cla4_1/pg_block_0/and2_2/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1316 cla4_1/pg_block_0/G3 cla4_1/pg_block_0/and2_3/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1317 cla4_1/pg_block_0/G3 cla4_1/pg_block_0/and2_3/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1318 cla4_1/pg_block_0/and2_3/inverter_0/in B7 cla4_1/pg_block_0/and2_3/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1319 cla4_1/pg_block_0/and2_3/inverter_0/in A7 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1320 cla4_1/pg_block_0/and2_3/a_13_n58# A7 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1321 cla4_1/vdd B7 cla4_1/pg_block_0/and2_3/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1322 S4 cla4_1/pg_block_0/P0 CIN1 cla4_1/vdd cmosp w=4 l=2 ad=56 pd=36 as=139 ps=76
+M1323 CIN1 cla4_1/sum_block_0/xor2_sum_0/A_bar S4 Gnd cmosn w=4 l=2 ad=65 pd=46 as=52 ps=34
+M1324 cla4_1/sum_block_0/xor2_sum_0/B_bar cla4_1/sum_block_0/xor2_sum_0/A_bar S4 cla4_1/vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1325 cla4_1/vdd cla4_1/pg_block_0/P0 cla4_1/sum_block_0/xor2_sum_0/A_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1326 S4 cla4_1/pg_block_0/P0 cla4_1/sum_block_0/xor2_sum_0/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1327 cla4_1/gnd CIN1 cla4_1/sum_block_0/xor2_sum_0/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1328 cla4_1/gnd cla4_1/pg_block_0/P0 cla4_1/sum_block_0/xor2_sum_0/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1329 cla4_1/vdd CIN1 cla4_1/sum_block_0/xor2_sum_0/B_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1330 S5 cla4_1/pg_block_0/P1 cla4_1/sum_block_0/C1 cla4_1/vdd cmosp w=4 l=2 ad=56 pd=36 as=254 ps=86
+M1331 cla4_1/sum_block_0/C1 cla4_1/sum_block_0/xor2_sum_1/A_bar S5 Gnd cmosn w=4 l=2 ad=115 pd=66 as=52 ps=34
+M1332 cla4_1/sum_block_0/xor2_sum_1/B_bar cla4_1/sum_block_0/xor2_sum_1/A_bar S5 cla4_1/vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1333 cla4_1/vdd cla4_1/pg_block_0/P1 cla4_1/sum_block_0/xor2_sum_1/A_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1334 S5 cla4_1/pg_block_0/P1 cla4_1/sum_block_0/xor2_sum_1/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1335 cla4_1/gnd cla4_1/sum_block_0/C1 cla4_1/sum_block_0/xor2_sum_1/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1336 cla4_1/gnd cla4_1/pg_block_0/P1 cla4_1/sum_block_0/xor2_sum_1/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1337 cla4_1/vdd cla4_1/sum_block_0/C1 cla4_1/sum_block_0/xor2_sum_1/B_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1338 S6 cla4_1/pg_block_0/P2 cla4_1/sum_block_0/C2 cla4_1/vdd cmosp w=4 l=2 ad=56 pd=36 as=254 ps=86
+M1339 cla4_1/sum_block_0/C2 cla4_1/sum_block_0/xor2_sum_2/A_bar S6 Gnd cmosn w=4 l=2 ad=115 pd=66 as=52 ps=34
+M1340 cla4_1/sum_block_0/xor2_sum_2/B_bar cla4_1/sum_block_0/xor2_sum_2/A_bar S6 cla4_1/vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1341 cla4_1/vdd cla4_1/pg_block_0/P2 cla4_1/sum_block_0/xor2_sum_2/A_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1342 S6 cla4_1/pg_block_0/P2 cla4_1/sum_block_0/xor2_sum_2/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1343 cla4_1/gnd cla4_1/sum_block_0/C2 cla4_1/sum_block_0/xor2_sum_2/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1344 cla4_1/gnd cla4_1/pg_block_0/P2 cla4_1/sum_block_0/xor2_sum_2/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1345 cla4_1/vdd cla4_1/sum_block_0/C2 cla4_1/sum_block_0/xor2_sum_2/B_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1346 S7 cla4_1/pg_block_0/P3 cla4_1/sum_block_0/C3 cla4_1/vdd cmosp w=4 l=2 ad=56 pd=36 as=254 ps=86
+M1347 cla4_1/sum_block_0/C3 cla4_1/sum_block_0/xor2_sum_3/A_bar S7 Gnd cmosn w=4 l=2 ad=115 pd=66 as=52 ps=34
+M1348 cla4_1/sum_block_0/xor2_sum_3/B_bar cla4_1/sum_block_0/xor2_sum_3/A_bar S7 cla4_1/vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1349 cla4_1/vdd cla4_1/pg_block_0/P3 cla4_1/sum_block_0/xor2_sum_3/A_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1350 S7 cla4_1/pg_block_0/P3 cla4_1/sum_block_0/xor2_sum_3/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1351 cla4_1/gnd cla4_1/sum_block_0/C3 cla4_1/sum_block_0/xor2_sum_3/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1352 cla4_1/gnd cla4_1/pg_block_0/P3 cla4_1/sum_block_0/xor2_sum_3/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1353 cla4_1/vdd cla4_1/sum_block_0/C3 cla4_1/sum_block_0/xor2_sum_3/B_bar cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1354 cla4_1/carry_block_0/or2_6/B cla4_1/carry_block_0/and2_9/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1355 cla4_1/carry_block_0/or2_6/B cla4_1/carry_block_0/and2_9/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1356 cla4_1/carry_block_0/and2_9/inverter_0/in cla4_1/pg_block_0/G2 cla4_1/carry_block_0/and2_9/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1357 cla4_1/carry_block_0/and2_9/inverter_0/in cla4_1/pg_block_0/P3 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1358 cla4_1/carry_block_0/and2_9/a_13_n58# cla4_1/pg_block_0/P3 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1359 cla4_1/vdd cla4_1/pg_block_0/G2 cla4_1/carry_block_0/and2_9/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1360 cla4_1/carry_block_0/or2_0/A_bar cla4_1/pg_block_0/G0 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1361 cla4_1/carry_block_0/or2_0/B_bar cla4_1/carry_block_0/or2_0/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1362 cla4_1/carry_block_0/or2_0/B_bar cla4_1/carry_block_0/or2_0/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1363 cla4_1/sum_block_0/C1 cla4_1/carry_block_0/or2_0/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1364 cla4_1/vdd cla4_1/carry_block_0/or2_0/B_bar cla4_1/sum_block_0/C1 cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1365 cla4_1/carry_block_0/or2_0/a_51_35# cla4_1/carry_block_0/or2_0/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1366 cla4_1/sum_block_0/C1 cla4_1/carry_block_0/or2_0/B_bar cla4_1/carry_block_0/or2_0/a_51_35# Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1367 cla4_1/carry_block_0/or2_0/A_bar cla4_1/pg_block_0/G0 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1368 cla4_1/carry_block_0/and2_12/A cla4_1/carry_block_0/and2_10/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1369 cla4_1/carry_block_0/and2_12/A cla4_1/carry_block_0/and2_10/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1370 cla4_1/carry_block_0/and2_10/inverter_0/in cla4_1/pg_block_0/P2 cla4_1/carry_block_0/and2_10/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1371 cla4_1/carry_block_0/and2_10/inverter_0/in cla4_1/pg_block_0/P3 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1372 cla4_1/carry_block_0/and2_10/a_13_n58# cla4_1/pg_block_0/P3 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1373 cla4_1/vdd cla4_1/pg_block_0/P2 cla4_1/carry_block_0/and2_10/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1374 cla4_1/carry_block_0/or2_1/A_bar cla4_1/pg_block_0/G1 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1375 cla4_1/carry_block_0/or2_1/B_bar cla4_1/carry_block_0/or2_1/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1376 cla4_1/carry_block_0/or2_1/B_bar cla4_1/carry_block_0/or2_1/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1377 cla4_1/carry_block_0/or2_2/A cla4_1/carry_block_0/or2_1/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1378 cla4_1/vdd cla4_1/carry_block_0/or2_1/B_bar cla4_1/carry_block_0/or2_2/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1379 cla4_1/carry_block_0/or2_1/a_51_35# cla4_1/carry_block_0/or2_1/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1380 cla4_1/carry_block_0/or2_2/A cla4_1/carry_block_0/or2_1/B_bar cla4_1/carry_block_0/or2_1/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1381 cla4_1/carry_block_0/or2_1/A_bar cla4_1/pg_block_0/G1 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1382 cla4_1/carry_block_0/or2_7/B cla4_1/carry_block_0/and2_11/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1383 cla4_1/carry_block_0/or2_7/B cla4_1/carry_block_0/and2_11/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1384 cla4_1/carry_block_0/and2_11/inverter_0/in cla4_1/pg_block_0/G1 cla4_1/carry_block_0/and2_11/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1385 cla4_1/carry_block_0/and2_11/inverter_0/in cla4_1/carry_block_0/and2_12/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1386 cla4_1/carry_block_0/and2_11/a_13_n58# cla4_1/carry_block_0/and2_12/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1387 cla4_1/vdd cla4_1/pg_block_0/G1 cla4_1/carry_block_0/and2_11/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1388 cla4_1/carry_block_0/or2_2/A_bar cla4_1/carry_block_0/or2_2/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1389 cla4_1/carry_block_0/or2_2/B_bar cla4_1/carry_block_0/or2_2/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1390 cla4_1/carry_block_0/or2_2/B_bar cla4_1/carry_block_0/or2_2/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1391 cla4_1/sum_block_0/C2 cla4_1/carry_block_0/or2_2/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1392 cla4_1/vdd cla4_1/carry_block_0/or2_2/B_bar cla4_1/sum_block_0/C2 cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1393 cla4_1/carry_block_0/or2_2/a_51_35# cla4_1/carry_block_0/or2_2/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1394 cla4_1/sum_block_0/C2 cla4_1/carry_block_0/or2_2/B_bar cla4_1/carry_block_0/or2_2/a_51_35# Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1395 cla4_1/carry_block_0/or2_2/A_bar cla4_1/carry_block_0/or2_2/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1396 cla4_1/carry_block_0/and2_14/A cla4_1/carry_block_0/and2_12/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1397 cla4_1/carry_block_0/and2_14/A cla4_1/carry_block_0/and2_12/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1398 cla4_1/carry_block_0/and2_12/inverter_0/in cla4_1/pg_block_0/P1 cla4_1/carry_block_0/and2_12/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1399 cla4_1/carry_block_0/and2_12/inverter_0/in cla4_1/carry_block_0/and2_12/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1400 cla4_1/carry_block_0/and2_12/a_13_n58# cla4_1/carry_block_0/and2_12/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1401 cla4_1/vdd cla4_1/pg_block_0/P1 cla4_1/carry_block_0/and2_12/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1402 cla4_1/carry_block_0/or2_3/A_bar cla4_1/pg_block_0/G2 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1403 cla4_1/carry_block_0/or2_3/B_bar cla4_1/carry_block_0/or2_3/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1404 cla4_1/carry_block_0/or2_3/B_bar cla4_1/carry_block_0/or2_3/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1405 cla4_1/carry_block_0/or2_4/A cla4_1/carry_block_0/or2_3/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1406 cla4_1/vdd cla4_1/carry_block_0/or2_3/B_bar cla4_1/carry_block_0/or2_4/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1407 cla4_1/carry_block_0/or2_3/a_51_35# cla4_1/carry_block_0/or2_3/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1408 cla4_1/carry_block_0/or2_4/A cla4_1/carry_block_0/or2_3/B_bar cla4_1/carry_block_0/or2_3/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1409 cla4_1/carry_block_0/or2_3/A_bar cla4_1/pg_block_0/G2 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1410 cla4_1/carry_block_0/or2_8/B cla4_1/carry_block_0/and2_13/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1411 cla4_1/carry_block_0/or2_8/B cla4_1/carry_block_0/and2_13/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1412 cla4_1/carry_block_0/and2_13/inverter_0/in cla4_1/pg_block_0/G0 cla4_1/carry_block_0/and2_13/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1413 cla4_1/carry_block_0/and2_13/inverter_0/in cla4_1/carry_block_0/and2_14/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1414 cla4_1/carry_block_0/and2_13/a_13_n58# cla4_1/carry_block_0/and2_14/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1415 cla4_1/vdd cla4_1/pg_block_0/G0 cla4_1/carry_block_0/and2_13/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1416 cla4_1/carry_block_0/or2_5/A_bar cla4_1/carry_block_0/or2_5/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1417 cla4_1/carry_block_0/or2_5/B_bar cla4_1/carry_block_0/or2_5/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1418 cla4_1/carry_block_0/or2_5/B_bar cla4_1/carry_block_0/or2_5/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1419 cla4_1/sum_block_0/C3 cla4_1/carry_block_0/or2_5/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1420 cla4_1/vdd cla4_1/carry_block_0/or2_5/B_bar cla4_1/sum_block_0/C3 cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1421 cla4_1/carry_block_0/or2_5/a_51_35# cla4_1/carry_block_0/or2_5/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1422 cla4_1/sum_block_0/C3 cla4_1/carry_block_0/or2_5/B_bar cla4_1/carry_block_0/or2_5/a_51_35# Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1423 cla4_1/carry_block_0/or2_5/A_bar cla4_1/carry_block_0/or2_5/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1424 cla4_1/carry_block_0/or2_4/A_bar cla4_1/carry_block_0/or2_4/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1425 cla4_1/carry_block_0/or2_4/B_bar cla4_1/carry_block_0/or2_4/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1426 cla4_1/carry_block_0/or2_4/B_bar cla4_1/carry_block_0/or2_4/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1427 cla4_1/carry_block_0/or2_5/A cla4_1/carry_block_0/or2_4/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1428 cla4_1/vdd cla4_1/carry_block_0/or2_4/B_bar cla4_1/carry_block_0/or2_5/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1429 cla4_1/carry_block_0/or2_4/a_51_35# cla4_1/carry_block_0/or2_4/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1430 cla4_1/carry_block_0/or2_5/A cla4_1/carry_block_0/or2_4/B_bar cla4_1/carry_block_0/or2_4/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1431 cla4_1/carry_block_0/or2_4/A_bar cla4_1/carry_block_0/or2_4/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1432 cla4_1/carry_block_0/or2_6/A_bar cla4_1/pg_block_0/G3 cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1433 cla4_1/carry_block_0/or2_6/B_bar cla4_1/carry_block_0/or2_6/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1434 cla4_1/carry_block_0/or2_6/B_bar cla4_1/carry_block_0/or2_6/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1435 cla4_1/carry_block_0/or2_7/A cla4_1/carry_block_0/or2_6/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1436 cla4_1/vdd cla4_1/carry_block_0/or2_6/B_bar cla4_1/carry_block_0/or2_7/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1437 cla4_1/carry_block_0/or2_6/a_51_35# cla4_1/carry_block_0/or2_6/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1438 cla4_1/carry_block_0/or2_7/A cla4_1/carry_block_0/or2_6/B_bar cla4_1/carry_block_0/or2_6/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1439 cla4_1/carry_block_0/or2_6/A_bar cla4_1/pg_block_0/G3 cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1440 cla4_1/carry_block_0/and2_15/A cla4_1/carry_block_0/and2_14/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1441 cla4_1/carry_block_0/and2_15/A cla4_1/carry_block_0/and2_14/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1442 cla4_1/carry_block_0/and2_14/inverter_0/in cla4_1/pg_block_0/P0 cla4_1/carry_block_0/and2_14/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1443 cla4_1/carry_block_0/and2_14/inverter_0/in cla4_1/carry_block_0/and2_14/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1444 cla4_1/carry_block_0/and2_14/a_13_n58# cla4_1/carry_block_0/and2_14/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1445 cla4_1/vdd cla4_1/pg_block_0/P0 cla4_1/carry_block_0/and2_14/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1446 cla4_1/carry_block_0/or2_7/A_bar cla4_1/carry_block_0/or2_7/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1447 cla4_1/carry_block_0/or2_7/B_bar cla4_1/carry_block_0/or2_7/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1448 cla4_1/carry_block_0/or2_7/B_bar cla4_1/carry_block_0/or2_7/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1449 cla4_1/carry_block_0/or2_8/A cla4_1/carry_block_0/or2_7/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1450 cla4_1/vdd cla4_1/carry_block_0/or2_7/B_bar cla4_1/carry_block_0/or2_8/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1451 cla4_1/carry_block_0/or2_7/a_51_35# cla4_1/carry_block_0/or2_7/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1452 cla4_1/carry_block_0/or2_8/A cla4_1/carry_block_0/or2_7/B_bar cla4_1/carry_block_0/or2_7/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1453 cla4_1/carry_block_0/or2_7/A_bar cla4_1/carry_block_0/or2_7/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1454 cla4_1/carry_block_0/or2_9/B cla4_1/carry_block_0/and2_15/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1455 cla4_1/carry_block_0/or2_9/B cla4_1/carry_block_0/and2_15/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1456 cla4_1/carry_block_0/and2_15/inverter_0/in CIN1 cla4_1/carry_block_0/and2_15/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1457 cla4_1/carry_block_0/and2_15/inverter_0/in cla4_1/carry_block_0/and2_15/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1458 cla4_1/carry_block_0/and2_15/a_13_n58# cla4_1/carry_block_0/and2_15/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1459 cla4_1/vdd CIN1 cla4_1/carry_block_0/and2_15/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1460 cla4_1/carry_block_0/or2_8/A_bar cla4_1/carry_block_0/or2_8/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1461 cla4_1/carry_block_0/or2_8/B_bar cla4_1/carry_block_0/or2_8/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1462 cla4_1/carry_block_0/or2_8/B_bar cla4_1/carry_block_0/or2_8/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1463 cla4_1/carry_block_0/or2_9/A cla4_1/carry_block_0/or2_8/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1464 cla4_1/vdd cla4_1/carry_block_0/or2_8/B_bar cla4_1/carry_block_0/or2_9/A cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1465 cla4_1/carry_block_0/or2_8/a_51_35# cla4_1/carry_block_0/or2_8/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1466 cla4_1/carry_block_0/or2_9/A cla4_1/carry_block_0/or2_8/B_bar cla4_1/carry_block_0/or2_8/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1467 cla4_1/carry_block_0/or2_8/A_bar cla4_1/carry_block_0/or2_8/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1468 cla4_1/carry_block_0/or2_9/A_bar cla4_1/carry_block_0/or2_9/A cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1469 cla4_1/carry_block_0/or2_9/B_bar cla4_1/carry_block_0/or2_9/B cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1470 cla4_1/carry_block_0/or2_9/B_bar cla4_1/carry_block_0/or2_9/B cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1471 COUT1 cla4_1/carry_block_0/or2_9/A_bar cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1472 cla4_1/vdd cla4_1/carry_block_0/or2_9/B_bar COUT1 cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1473 cla4_1/carry_block_0/or2_9/a_51_35# cla4_1/carry_block_0/or2_9/A_bar cla4_1/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1474 COUT1 cla4_1/carry_block_0/or2_9/B_bar cla4_1/carry_block_0/or2_9/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1475 cla4_1/carry_block_0/or2_9/A_bar cla4_1/carry_block_0/or2_9/A cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1476 cla4_1/carry_block_0/or2_0/B cla4_1/carry_block_0/and2_0/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1477 cla4_1/carry_block_0/or2_0/B cla4_1/carry_block_0/and2_0/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1478 cla4_1/carry_block_0/and2_0/inverter_0/in CIN1 cla4_1/carry_block_0/and2_0/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1479 cla4_1/carry_block_0/and2_0/inverter_0/in cla4_1/pg_block_0/P0 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1480 cla4_1/carry_block_0/and2_0/a_13_n58# cla4_1/pg_block_0/P0 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1481 cla4_1/vdd CIN1 cla4_1/carry_block_0/and2_0/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1482 cla4_1/carry_block_0/or2_1/B cla4_1/carry_block_0/and2_1/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1483 cla4_1/carry_block_0/or2_1/B cla4_1/carry_block_0/and2_1/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1484 cla4_1/carry_block_0/and2_1/inverter_0/in cla4_1/pg_block_0/G0 cla4_1/carry_block_0/and2_1/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1485 cla4_1/carry_block_0/and2_1/inverter_0/in cla4_1/pg_block_0/P1 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1486 cla4_1/carry_block_0/and2_1/a_13_n58# cla4_1/pg_block_0/P1 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1487 cla4_1/vdd cla4_1/pg_block_0/G0 cla4_1/carry_block_0/and2_1/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1488 cla4_1/carry_block_0/and2_3/A cla4_1/carry_block_0/and2_2/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1489 cla4_1/carry_block_0/and2_3/A cla4_1/carry_block_0/and2_2/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1490 cla4_1/carry_block_0/and2_2/inverter_0/in cla4_1/pg_block_0/P0 cla4_1/carry_block_0/and2_2/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1491 cla4_1/carry_block_0/and2_2/inverter_0/in cla4_1/pg_block_0/P1 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1492 cla4_1/carry_block_0/and2_2/a_13_n58# cla4_1/pg_block_0/P1 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1493 cla4_1/vdd cla4_1/pg_block_0/P0 cla4_1/carry_block_0/and2_2/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1494 cla4_1/carry_block_0/or2_3/B cla4_1/carry_block_0/and2_4/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1495 cla4_1/carry_block_0/or2_3/B cla4_1/carry_block_0/and2_4/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1496 cla4_1/carry_block_0/and2_4/inverter_0/in cla4_1/pg_block_0/G1 cla4_1/carry_block_0/and2_4/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1497 cla4_1/carry_block_0/and2_4/inverter_0/in cla4_1/pg_block_0/P2 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1498 cla4_1/carry_block_0/and2_4/a_13_n58# cla4_1/pg_block_0/P2 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1499 cla4_1/vdd cla4_1/pg_block_0/G1 cla4_1/carry_block_0/and2_4/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1500 cla4_1/carry_block_0/or2_2/B cla4_1/carry_block_0/and2_3/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1501 cla4_1/carry_block_0/or2_2/B cla4_1/carry_block_0/and2_3/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1502 cla4_1/carry_block_0/and2_3/inverter_0/in CIN1 cla4_1/carry_block_0/and2_3/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1503 cla4_1/carry_block_0/and2_3/inverter_0/in cla4_1/carry_block_0/and2_3/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1504 cla4_1/carry_block_0/and2_3/a_13_n58# cla4_1/carry_block_0/and2_3/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1505 cla4_1/vdd CIN1 cla4_1/carry_block_0/and2_3/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1506 cla4_1/carry_block_0/and2_7/A cla4_1/carry_block_0/and2_5/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1507 cla4_1/carry_block_0/and2_7/A cla4_1/carry_block_0/and2_5/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1508 cla4_1/carry_block_0/and2_5/inverter_0/in cla4_1/pg_block_0/P1 cla4_1/carry_block_0/and2_5/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1509 cla4_1/carry_block_0/and2_5/inverter_0/in cla4_1/pg_block_0/P2 cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1510 cla4_1/carry_block_0/and2_5/a_13_n58# cla4_1/pg_block_0/P2 cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1511 cla4_1/vdd cla4_1/pg_block_0/P1 cla4_1/carry_block_0/and2_5/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1512 cla4_1/carry_block_0/or2_4/B cla4_1/carry_block_0/and2_6/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1513 cla4_1/carry_block_0/or2_4/B cla4_1/carry_block_0/and2_6/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1514 cla4_1/carry_block_0/and2_6/inverter_0/in cla4_1/pg_block_0/G0 cla4_1/carry_block_0/and2_6/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1515 cla4_1/carry_block_0/and2_6/inverter_0/in cla4_1/carry_block_0/and2_7/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1516 cla4_1/carry_block_0/and2_6/a_13_n58# cla4_1/carry_block_0/and2_7/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1517 cla4_1/vdd cla4_1/pg_block_0/G0 cla4_1/carry_block_0/and2_6/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1518 cla4_1/carry_block_0/and2_8/A cla4_1/carry_block_0/and2_7/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1519 cla4_1/carry_block_0/and2_8/A cla4_1/carry_block_0/and2_7/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1520 cla4_1/carry_block_0/and2_7/inverter_0/in cla4_1/pg_block_0/P0 cla4_1/carry_block_0/and2_7/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1521 cla4_1/carry_block_0/and2_7/inverter_0/in cla4_1/carry_block_0/and2_7/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1522 cla4_1/carry_block_0/and2_7/a_13_n58# cla4_1/carry_block_0/and2_7/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1523 cla4_1/vdd cla4_1/pg_block_0/P0 cla4_1/carry_block_0/and2_7/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1524 cla4_1/carry_block_0/or2_5/B cla4_1/carry_block_0/and2_8/inverter_0/in cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1525 cla4_1/carry_block_0/or2_5/B cla4_1/carry_block_0/and2_8/inverter_0/in cla4_1/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1526 cla4_1/carry_block_0/and2_8/inverter_0/in CIN1 cla4_1/carry_block_0/and2_8/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1527 cla4_1/carry_block_0/and2_8/inverter_0/in cla4_1/carry_block_0/and2_8/A cla4_1/vdd cla4_1/vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1528 cla4_1/carry_block_0/and2_8/a_13_n58# cla4_1/carry_block_0/and2_8/A cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1529 cla4_1/vdd CIN1 cla4_1/carry_block_0/and2_8/inverter_0/in cla4_1/vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1530 CIN1 and2_cgate_0/nand2_0/Y cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1531 CIN1 and2_cgate_0/nand2_0/Y cla4_1/gnd Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1532 and2_cgate_0/nand2_0/Y COUT0 and2_cgate_0/nand2_0/a_13_n39# Gnd cmosn w=19 l=2 ad=95 pd=48 as=190 ps=58
+M1533 and2_cgate_0/nand2_0/Y inverter_0/out cla4_1/vdd cla4_1/vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1534 cla4_1/vdd COUT0 and2_cgate_0/nand2_0/Y cla4_1/vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1535 and2_cgate_0/nand2_0/a_13_n39# inverter_0/out cla4_1/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+C0 cla4_1/pg_block_0/G0 CIN1 25.85fF
+C1 cla4_1/sum_block_0/C2 cla4_1/pg_block_0/P2 6.37fF
+C2 cla4_0/pg_block_0/G0 CIN 25.82fF
+C3 B5 A5 4.76fF
+C4 cla4_1/pg_block_0/P0 CIN1 35.18fF
+C5 cla4_1/sum_block_0/C1 cla4_1/pg_block_0/P0 9.62fF
+C6 cla4_0/sum_block_0/C2 cla4_0/pg_block_0/P2 6.37fF
+C7 B2 A3 7.70fF
+C8 B4 A4 2.19fF
+C9 cla4_1/pg_block_0/G0 cla4_1/pg_block_0/P1 24.81fF
+C10 cla4_0/pg_block_0/P0 CIN 35.18fF
+C11 cla4_0/pg_block_0/P3 cla4_0/carry_block_0/or2_3/B 4.98fF
+C12 cla4_0/pg_block_0/G0 cla4_0/pg_block_0/P1 24.81fF
+C13 cla4_1/pg_block_0/G1 cla4_1/pg_block_0/P1 25.34fF
+C14 cla4_1/gnd CIN1 3.04fF
+C15 cla4_1/pg_block_0/P3 cla4_1/carry_block_0/or2_1/B 2.86fF
+C16 cla4_1/gnd CIN 2.82fF
+C17 cla4_0/sum_block_0/C1 cla4_0/pg_block_0/P0 9.62fF
+C18 A0 cla4_1/gnd 2.31fF
+C19 cla4_0/pg_block_0/P3 cla4_0/pg_block_0/G3 12.02fF
+C20 B3 A3 9.93fF
+C21 A7 B6 7.70fF
+C22 B0 A1 2.34fF
+C23 cla4_1/gnd cla4_1/pg_block_0/P1 2.02fF
+C24 cla4_0/pg_block_0/P3 cla4_0/pg_block_0/G2 27.28fF
+C25 cla4_1/gnd A4 2.31fF
+C26 cla4_1/pg_block_0/G1 cla4_1/pg_block_0/P2 25.54fF
+C27 B4 A5 2.34fF
+C28 cla4_0/pg_block_0/G1 cla4_0/pg_block_0/P1 25.34fF
+C29 cla4_1/pg_block_0/P3 cla4_1/pg_block_0/G3 12.02fF
+C30 cla4_1/pg_block_0/P3 cla4_1/carry_block_0/or2_3/B 4.98fF
+C31 cla4_1/gnd cla4_1/vdd 9.22fF
+C32 cla4_1/sum_block_0/C2 cla4_1/pg_block_0/P1 4.03fF
+C33 cla4_1/gnd cla4_1/carry_block_0/or2_9/B 4.99fF
+C34 A1 B1 4.76fF
+C35 cla4_0/pg_block_0/G0 cla4_1/gnd 2.59fF
+C36 cla4_1/pg_block_0/G0 cla4_1/gnd 2.69fF
+C37 cla4_0/carry_block_0/or2_9/B cla4_1/gnd 4.99fF
+C38 cla4_1/gnd cla4_1/pg_block_0/G1 2.05fF
+C39 cla4_0/sum_block_0/C2 cla4_0/pg_block_0/P1 4.03fF
+C40 B5 A6 4.88fF
+C41 cla4_1/pg_block_0/G2 cla4_1/pg_block_0/P2 27.27fF
+C42 A0 B0 2.19fF
+C43 cla4_1/gnd cla4_1/pg_block_0/P0 24.94fF
+C44 cla4_0/pg_block_0/G2 cla4_0/pg_block_0/P2 27.27fF
+C45 B6 A6 7.39fF
+C46 cla4_0/pg_block_0/G1 cla4_0/pg_block_0/P2 25.54fF
+C47 cla4_1/gnd cla4_0/pg_block_0/P0 24.70fF
+C48 A7 B7 9.93fF
+C49 cla4_1/vdd CIN1 2.22fF
+C50 cla4_0/pg_block_0/P3 cla4_0/carry_block_0/or2_1/B 2.86fF
+C51 A2 B2 7.39fF
+C52 B1 A2 4.88fF
+C53 cla4_1/pg_block_0/P3 cla4_1/pg_block_0/G2 27.28fF
+C54 cla4_1/carry_block_0/or2_5/B Gnd 4.33fF
+C55 cla4_1/carry_block_0/and2_8/A Gnd 3.20fF
+C56 cla4_1/carry_block_0/or2_4/B Gnd 4.71fF
+C57 cla4_1/carry_block_0/and2_7/A Gnd 5.24fF
+C58 cla4_1/carry_block_0/or2_2/B Gnd 3.97fF
+C59 cla4_1/pg_block_0/P2 Gnd 13.58fF
+C60 cla4_1/carry_block_0/or2_3/B Gnd 4.80fF
+C61 cla4_1/carry_block_0/and2_3/A Gnd 3.19fF
+C62 cla4_1/pg_block_0/P1 Gnd 13.26fF
+C63 cla4_1/carry_block_0/or2_1/B Gnd 4.13fF
+C64 CIN1 Gnd 11.23fF
+C65 cla4_1/pg_block_0/P0 Gnd 12.11fF
+C66 cla4_1/carry_block_0/or2_0/B Gnd 3.47fF
+C67 cla4_1/vdd Gnd 260.21fF
+C68 cla4_1/carry_block_0/or2_9/B Gnd 3.84fF
+C69 cla4_1/carry_block_0/and2_15/A Gnd 2.38fF
+C70 cla4_1/pg_block_0/G3 Gnd 19.19fF
+C71 cla4_1/carry_block_0/or2_5/A Gnd 2.36fF
+C72 cla4_1/sum_block_0/C3 Gnd 4.72fF
+C73 cla4_1/carry_block_0/or2_8/B Gnd 4.32fF
+C74 cla4_1/pg_block_0/G2 Gnd 9.07fF
+C75 cla4_1/carry_block_0/or2_4/A Gnd 2.34fF
+C76 cla4_1/carry_block_0/and2_14/A Gnd 4.36fF
+C77 cla4_1/sum_block_0/C2 Gnd 6.00fF
+C78 cla4_1/carry_block_0/or2_7/B Gnd 4.90fF
+C79 cla4_1/pg_block_0/G1 Gnd 8.09fF
+C80 cla4_1/carry_block_0/or2_2/A Gnd 2.36fF
+C81 cla4_1/carry_block_0/and2_12/A Gnd 4.63fF
+C82 cla4_1/pg_block_0/G0 Gnd 7.44fF
+C83 cla4_1/sum_block_0/C1 Gnd 7.56fF
+C84 cla4_1/pg_block_0/P3 Gnd 14.30fF
+C85 cla4_1/carry_block_0/or2_6/B Gnd 5.44fF
+C86 cla4_1/pg_block_0/xor2_3/B_bar Gnd 2.34fF
+C87 cla4_1/pg_block_0/xor2_2/B_bar Gnd 2.34fF
+C88 cla4_1/pg_block_0/xor2_1/B_bar Gnd 2.34fF
+C89 cla4_1/pg_block_0/xor2_0/B_bar Gnd 3.06fF
+C90 cla4_0/carry_block_0/or2_5/B Gnd 4.33fF
+C91 cla4_0/carry_block_0/and2_8/A Gnd 3.20fF
+C92 cla4_0/carry_block_0/or2_4/B Gnd 4.71fF
+C93 cla4_0/carry_block_0/and2_7/A Gnd 5.24fF
+C94 cla4_0/carry_block_0/or2_2/B Gnd 3.97fF
+C95 cla4_0/pg_block_0/P2 Gnd 13.58fF
+C96 cla4_0/carry_block_0/or2_3/B Gnd 4.80fF
+C97 cla4_0/carry_block_0/and2_3/A Gnd 3.19fF
+C98 cla4_0/pg_block_0/P1 Gnd 13.26fF
+C99 cla4_0/carry_block_0/or2_1/B Gnd 4.13fF
+C100 CIN Gnd 10.51fF
+C101 cla4_0/pg_block_0/P0 Gnd 12.11fF
+C102 cla4_1/gnd Gnd 43.32fF
+C103 cla4_0/carry_block_0/or2_0/B Gnd 3.47fF
+C104 cla4_0/carry_block_0/or2_9/B Gnd 3.84fF
+C105 cla4_0/carry_block_0/and2_15/A Gnd 2.38fF
+C106 cla4_0/pg_block_0/G3 Gnd 19.19fF
+C107 cla4_0/carry_block_0/or2_5/A Gnd 2.36fF
+C108 cla4_0/sum_block_0/C3 Gnd 4.72fF
+C109 cla4_0/carry_block_0/or2_8/B Gnd 4.32fF
+C110 cla4_0/pg_block_0/G2 Gnd 9.07fF
+C111 cla4_0/carry_block_0/or2_4/A Gnd 2.34fF
+C112 cla4_0/carry_block_0/and2_14/A Gnd 4.36fF
+C113 cla4_0/sum_block_0/C2 Gnd 6.00fF
+C114 cla4_0/carry_block_0/or2_7/B Gnd 4.90fF
+C115 cla4_0/pg_block_0/G1 Gnd 8.09fF
+C116 cla4_0/carry_block_0/or2_2/A Gnd 2.36fF
+C117 cla4_0/carry_block_0/and2_12/A Gnd 4.63fF
+C118 cla4_0/pg_block_0/G0 Gnd 7.44fF
+C119 cla4_0/sum_block_0/C1 Gnd 7.56fF
+C120 cla4_0/pg_block_0/P3 Gnd 14.30fF
+C121 cla4_0/carry_block_0/or2_6/B Gnd 5.44fF
+C122 cla4_0/pg_block_0/xor2_3/B_bar Gnd 2.34fF
+C123 cla4_0/pg_block_0/xor2_2/B_bar Gnd 2.34fF
+C124 cla4_0/pg_block_0/xor2_1/B_bar Gnd 2.34fF
+C125 cla4_0/pg_block_0/xor2_0/B_bar Gnd 3.06fF
+
+* Power Supply
+Vdd cla4_1/vdd 0 DC 1.8
+Vgnd cla4_1/gnd 0 DC 0
+
+* SIMD mode control and initial carry input
+Vmode MODE 0 PWL(0 0 9.9n 0 10n 1.8 19.9n 1.8 20n 0 25n 0)
+Vcin CIN 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 25n 0)
+
+* Input bit waveforms - lower nibble
+VA0 A0 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 25n 0)
+VA1 A1 0 PWL(0 0 4.9n 0 5n 1.8 25n 1.8)
+VA2 A2 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 25n 0)
+VA3 A3 0 PWL(0 0 4.9n 0 5n 1.8 25n 1.8)
+
+VB0 B0 0 PWL(0 0 14.9n 0 15n 1.8 25n 1.8)
+VB1 B1 0 PWL(0 0 14.9n 0 15n 1.8 25n 1.8)
+VB2 B2 0 PWL(0 0 14.9n 0 15n 1.8 25n 1.8)
+VB3 B3 0 PWL(0 0 25n 0)
+
+* Input bit waveforms - upper nibble
+VA4 A4 0 PWL(0 0 4.9n 0 5n 1.8 25n 1.8)
+VA5 A5 0 PWL(0 0 4.9n 0 5n 1.8 25n 1.8)
+VA6 A6 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 25n 0)
+VA7 A7 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 25n 0)
+
+VB4 B4 0 PWL(0 0 14.9n 0 15n 1.8 25n 1.8)
+VB5 B5 0 PWL(0 0 25n 0)
+VB6 B6 0 PWL(0 0 14.9n 0 15n 1.8 25n 1.8)
+VB7 B7 0 PWL(0 0 25n 0)
+
+* Output loads
+Cload_S0 S0 0 10f
+Cload_S1 S1 0 10f
+Cload_S2 S2 0 10f
+Cload_S3 S3 0 10f
+Cload_S4 S4 0 10f
+Cload_S5 S5 0 10f
+Cload_S6 S6 0 10f
+Cload_S7 S7 0 10f
+Cload_COUT0 COUT0 0 10f
+Cload_COUT1 COUT1 0 10f
+
+* Carry-in critical path delay
+.measure tran tp_8bit_COUT1 TRIG V(CIN) VAL=0.9 RISE=1 TARG V(COUT1) VAL=0.9 RISE=1
+.measure tran tp_8bit_S7 TRIG V(CIN) VAL=0.9 RISE=1 TARG V(S7) VAL=0.9 FALL=1
+
+.tran 10p 25n
+
+.control
+    set noinit
+    set brief
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    run
+
+    * Plot waveforms
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout SIMD8 Mode and Carry Signals'
+    plot V(MODE)+8 V(COUT0)+6 V(CIN1)+4 V(COUT1)+2 V(S4)
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout SIMD8 Sum Outputs'
+    plot V(S7)+14 V(S6)+12 V(S5)+10 V(S4)+8 V(S3)+6 V(S2)+4 V(S1)+2 V(S0)
+.endc
+
+.end

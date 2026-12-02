@@ -1,0 +1,69 @@
+* SPICE3 file created from sum_block.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 S0 P0 C0 vdd pfet w=4 l=2
++  ad=56 pd=36 as=24 ps=20
+M1001 C0 xor2_sum_0/A_bar S0 Gnd nfet w=4 l=2
++  ad=20 pd=18 as=52 ps=34
+M1002 xor2_sum_0/B_bar xor2_sum_0/A_bar S0 vdd pfet w=4 l=2
++  ad=139 pd=76 as=0 ps=0
+M1003 vdd P0 xor2_sum_0/A_bar vdd pfet w=23 l=2
++  ad=920 pd=448 as=115 ps=56
+M1004 S0 P0 xor2_sum_0/B_bar Gnd nfet w=4 l=2
++  ad=0 pd=0 as=65 ps=46
+M1005 gnd C0 xor2_sum_0/B_bar Gnd nfet w=9 l=2
++  ad=360 pd=224 as=0 ps=0
+M1006 gnd P0 xor2_sum_0/A_bar Gnd nfet w=9 l=2
++  ad=0 pd=0 as=45 ps=28
+M1007 vdd C0 xor2_sum_0/B_bar vdd pfet w=23 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 S1 P1 C1 vdd pfet w=4 l=2
++  ad=56 pd=36 as=24 ps=20
+M1009 C1 xor2_sum_1/A_bar S1 Gnd nfet w=4 l=2
++  ad=20 pd=18 as=52 ps=34
+M1010 xor2_sum_1/B_bar xor2_sum_1/A_bar S1 vdd pfet w=4 l=2
++  ad=139 pd=76 as=0 ps=0
+M1011 vdd P1 xor2_sum_1/A_bar vdd pfet w=23 l=2
++  ad=0 pd=0 as=115 ps=56
+M1012 S1 P1 xor2_sum_1/B_bar Gnd nfet w=4 l=2
++  ad=0 pd=0 as=65 ps=46
+M1013 gnd C1 xor2_sum_1/B_bar Gnd nfet w=9 l=2
++  ad=0 pd=0 as=0 ps=0
+M1014 gnd P1 xor2_sum_1/A_bar Gnd nfet w=9 l=2
++  ad=0 pd=0 as=45 ps=28
+M1015 vdd C1 xor2_sum_1/B_bar vdd pfet w=23 l=2
++  ad=0 pd=0 as=0 ps=0
+M1016 S2 P2 C2 vdd pfet w=4 l=2
++  ad=56 pd=36 as=24 ps=20
+M1017 C2 xor2_sum_2/A_bar S2 Gnd nfet w=4 l=2
++  ad=20 pd=18 as=52 ps=34
+M1018 xor2_sum_2/B_bar xor2_sum_2/A_bar S2 vdd pfet w=4 l=2
++  ad=139 pd=76 as=0 ps=0
+M1019 vdd P2 xor2_sum_2/A_bar vdd pfet w=23 l=2
++  ad=0 pd=0 as=115 ps=56
+M1020 S2 P2 xor2_sum_2/B_bar Gnd nfet w=4 l=2
++  ad=0 pd=0 as=65 ps=46
+M1021 gnd C2 xor2_sum_2/B_bar Gnd nfet w=9 l=2
++  ad=0 pd=0 as=0 ps=0
+M1022 gnd P2 xor2_sum_2/A_bar Gnd nfet w=9 l=2
++  ad=0 pd=0 as=45 ps=28
+M1023 vdd C2 xor2_sum_2/B_bar vdd pfet w=23 l=2
++  ad=0 pd=0 as=0 ps=0
+M1024 S3 P3 C3 vdd pfet w=4 l=2
++  ad=56 pd=36 as=24 ps=20
+M1025 C3 xor2_sum_3/A_bar S3 Gnd nfet w=4 l=2
++  ad=20 pd=18 as=52 ps=34
+M1026 xor2_sum_3/B_bar xor2_sum_3/A_bar S3 vdd pfet w=4 l=2
++  ad=139 pd=76 as=0 ps=0
+M1027 vdd P3 xor2_sum_3/A_bar vdd pfet w=23 l=2
++  ad=0 pd=0 as=115 ps=56
+M1028 S3 P3 xor2_sum_3/B_bar Gnd nfet w=4 l=2
++  ad=0 pd=0 as=65 ps=46
+M1029 gnd C3 xor2_sum_3/B_bar Gnd nfet w=9 l=2
++  ad=0 pd=0 as=0 ps=0
+M1030 gnd P3 xor2_sum_3/A_bar Gnd nfet w=9 l=2
++  ad=0 pd=0 as=45 ps=28
+M1031 vdd C3 xor2_sum_3/B_bar vdd pfet w=23 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 vdd Gnd 13.43fF

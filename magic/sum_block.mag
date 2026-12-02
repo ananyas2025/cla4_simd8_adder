@@ -1,0 +1,68 @@
+magic
+tech scmos
+timestamp 1796146160
+<< error_s >>
+rect 252 43 257 45
+<< metal1 >>
+rect -12 60 -4 64
+rect 86 60 96 64
+rect 190 61 202 64
+rect 296 60 308 64
+rect -12 -3 -4 1
+rect 86 -3 96 1
+rect 190 -2 202 1
+rect 296 -3 308 1
+<< m2contact >>
+rect 42 45 47 50
+rect 146 45 151 50
+rect 252 43 257 48
+rect 358 45 363 50
+rect 15 23 20 28
+rect 119 23 124 28
+rect 225 23 230 28
+rect 331 23 336 28
+<< metal2 >>
+rect 42 50 47 76
+rect 146 50 151 76
+rect 252 48 257 76
+rect 358 50 363 76
+rect 15 -12 20 23
+rect 74 -12 79 25
+rect 119 -12 124 23
+rect 178 -12 183 25
+rect 225 -12 230 23
+rect 284 -12 289 25
+rect 331 -12 336 23
+rect 390 -12 395 25
+use xor2_sum  xor2_sum_3
+timestamp 1796131528
+transform 1 0 316 0 1 0
+box -8 -3 90 67
+use xor2_sum  xor2_sum_2
+timestamp 1796131528
+transform 1 0 210 0 1 0
+box -8 -3 90 67
+use xor2_sum  xor2_sum_1
+timestamp 1796131528
+transform 1 0 104 0 1 0
+box -8 -3 90 67
+use xor2_sum  xor2_sum_0
+timestamp 1796131528
+transform 1 0 0 0 1 0
+box -8 -3 90 67
+<< labels >>
+rlabel metal2 15 -12 20 -8 5 P0
+rlabel metal2 74 -12 79 -8 5 C0
+rlabel m2contact 42 45 47 50 1 S0
+rlabel metal2 119 -12 124 -8 5 P1
+rlabel metal2 178 -12 183 -8 5 C1
+rlabel m2contact 146 45 151 50 1 S1
+rlabel metal2 225 -12 230 -8 5 P2
+rlabel metal2 284 -12 289 -8 5 C2
+rlabel m2contact 252 43 257 48 1 S2
+rlabel metal2 331 -12 336 -8 5 P3
+rlabel metal2 390 -12 395 -8 5 C3
+rlabel m2contact 358 45 363 50 1 S3
+rlabel metal1 -12 60 -8 64 7 vdd
+rlabel metal1 -12 -3 -8 1 7 gnd
+<< end >>

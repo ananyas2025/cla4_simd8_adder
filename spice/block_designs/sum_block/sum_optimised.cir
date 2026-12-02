@@ -1,0 +1,62 @@
+* Sum Block - Optimised Design
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Optimised XOR core widths
+.param Wn=0.36u
+.param Wp=0.36u
+
+* Input Signals
+VP0 P0 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC0 C0 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP1 P1 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC1 C1 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP2 P2 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC2 C2 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP3 P3 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC3 C3 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+* Sum Block - Optimised XOR2 cells
+X0 P0 C0 S0 vdd XOR2 Wn={Wn} Wp={Wp}
+X1 P1 C1 S1 vdd XOR2 Wn={Wn} Wp={Wp}
+X2 P2 C2 S2 vdd XOR2 Wn={Wn} Wp={Wp}
+X3 P3 C3 S3 vdd XOR2 Wn={Wn} Wp={Wp}
+
+* Output Loads
+CS0 S0 0 1f
+CS1 S1 0 1f
+CS2 S2 0 1f
+CS3 S3 0 1f
+
+.control
+    tran 1p 40n
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms of Sum Block (Bit 0)'
+
+    * Input and output waveforms
+    plot v(P0) v(C0)+2 v(S0)+4
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms of Sum Block (Bit 1)'
+    plot v(P1) v(C1)+2 v(S1)+4
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms of Sum Block (Bit 2)'
+    plot v(P2) v(C2)+2 v(S2)+4
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms of Sum Block (Bit 3)'
+    plot v(P3) v(C3)+2 v(S3)+4
+.endc
+
+.end

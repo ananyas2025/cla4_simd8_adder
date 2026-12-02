@@ -1,0 +1,111 @@
+* Carry-Gating Cell - Static CMOS Optimisation
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+.include "../../cla4_blocks.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Initial transistor widths
+.param WGN=0.90u
+.param WGP=1.80u
+.param WGIN=0.90u
+.param WGIP=1.80u
+
+* Input signals
+VCIN CIN 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 21.9n 0 22n 1.8 49.9n 1.8 50n 0 54.9n 0 55n 1.8 60n 1.8)
+VMODE MODE 0 PWL(0 0 24.9n 0 25n 1.8 34.9n 1.8 35n 0 44.9n 0 45n 1.8 60n 1.8)
+
+* CLA1 operands: A = 1111, B = 0000, so the incoming carry propagates to every sum bit
+VHI hi 0 1.8
+
+* Carry-out driver - replica of the carry-block output stage (OR2 with WCN = 0.90u, WCP = 1.80u)
+XDRV CIN 0 CO vdd OR2 Wn=0.90u Wp=1.80u
+
+* Static carry-gating cell
+XGATE CO MODE CI vdd CGATE_STATIC Wn={WGN} Wp={WGP} Wni={WGIN} Wpi={WGIP}
+
+* CLA1
+XCLA hi hi hi hi 0 0 0 0 CI S0 S1 S2 S3 C4 vdd CLA4
+
+* Output loads - specified Wp/Wn = 20λ/10λ inverter
+XL0 S0 SB0 vdd LOAD_INV
+XL1 S1 SB1 vdd LOAD_INV
+XL2 S2 SB2 vdd LOAD_INV
+XL3 S3 SB3 vdd LOAD_INV
+
+.control
+    * Create CSV file
+    echo "WGN_um,WGP_um,WGIN_um,WGIP_um,tgate_rise_ps,tgate_fall_ps,tpath_rise_ps,tpath_fall_ps,tpath_worst_ps,tmode_fall_ps,tmode_rise_ps,CI_max_mode1_V,Pavg_uW" > carry_gate_static_sweep.csv
+
+    * Sweep NAND2 NMOS width (NAND2 PMOS fixed at 1.80u)
+    let j = 0
+    while j < 3
+        let wgn_um = 0.90 + 0.45*j
+        let wgn = wgn_um*1e-6
+        let wgp_um = 1.80
+        let wgp = wgp_um*1e-6
+
+        * Sweep output inverter width (Wp = 2Wn)
+        let k = 0
+        while k < 3
+            let wgin_um = 0.90 + 0.45*k
+            let wgin = wgin_um*1e-6
+            let wgip_um = 2*wgin_um
+            let wgip = wgip_um*1e-6
+
+            * Apply new widths
+            alterparam WGN = $&wgn
+            alterparam WGP = $&wgp
+            alterparam WGIN = $&wgin
+            alterparam WGIP = $&wgip
+
+            reset
+
+            tran 1p 60n
+
+            * Gating cell delay (COUT0 -> CIN1)
+            meas tran tgate_rise TRIG v(CO) VAL=0.9 RISE=1 TD=4n TARG v(CI) VAL=0.9 RISE=1 TD=4n
+            meas tran tgate_fall TRIG v(CO) VAL=0.9 FALL=1 TD=14n TARG v(CI) VAL=0.9 FALL=1 TD=14n
+
+            * Carry to MSB sum delay of CLA1 (CIN -> S3)
+            meas tran tp_r TRIG v(CIN) VAL=0.9 RISE=1 TD=4n TARG v(S3) VAL=0.9 FALL=1 TD=4n
+            meas tran tp_f TRIG v(CIN) VAL=0.9 FALL=1 TD=14n TARG v(S3) VAL=0.9 RISE=1 TD=14n
+
+            * MODE -> CIN1 delay
+            meas tran tmode_fall TRIG v(MODE) VAL=0.9 RISE=1 TD=24n TARG v(CI) VAL=0.9 FALL=1 TD=24n
+            meas tran tmode_rise TRIG v(MODE) VAL=0.9 FALL=1 TD=34n TARG v(CI) VAL=0.9 RISE=1 TD=34n
+
+            * Isolation check in MODE = 1
+            meas tran ci_max MAX v(CI) FROM=46n TO=60n
+
+            * Average power in MODE = 0 (same window as the baseline testbench)
+            let pwr = -v(vdd)*i(VDD)
+            meas tran pavg AVG pwr FROM=2n TO=20n
+
+            * Worst-case carry path delay
+            let tpath = max(tp_r,tp_f)
+
+            * Convert units
+            let tgate_rise_ps = tgate_rise*1e12
+            let tgate_fall_ps = tgate_fall*1e12
+            let tp_r_ps = tp_r*1e12
+            let tp_f_ps = tp_f*1e12
+            let tpath_ps = tpath*1e12
+            let tmode_fall_ps = tmode_fall*1e12
+            let tmode_rise_ps = tmode_rise*1e12
+            let pavg_uW = pavg*1e6
+
+            * Store results in CSV
+            echo "$&wgn_um,$&wgp_um,$&wgin_um,$&wgip_um,$&tgate_rise_ps,$&tgate_fall_ps,$&tp_r_ps,$&tp_f_ps,$&tpath_ps,$&tmode_fall_ps,$&tmode_rise_ps,$&ci_max,$&pavg_uW" >> carry_gate_static_sweep.csv
+
+            let k = k + 1
+        end
+        let j = j + 1
+    end
+.endc
+
+.end

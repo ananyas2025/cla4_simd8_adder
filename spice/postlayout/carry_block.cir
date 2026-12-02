@@ -1,0 +1,282 @@
+* Carry Block - Post-Layout Characterisation
+
+.option scale=0.09u
+
+.include "../TSMC_180nm.txt"
+.include "../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Propagate inputs
+VP0 P0 0 1.8
+VP1 P1 0 1.8
+VP2 P2 0 1.8
+VP3 P3 0 1.8
+
+* Generate inputs
+VG0 G0 0 0
+VG1 G1 0 0
+VG2 G2 0 0
+VG3 G3 0 0
+
+* Initial carry input
+VC0 C0 0 PWL(0 0 9.9n 0 10n 1.8 24.9n 1.8 25n 0 40n 0)
+
+* MAGIC-extracted carry block circuit
+M1000 or2_6/B and2_9/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=8696 ps=4208
+M1001 or2_6/B and2_9/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=3706 ps=1952
+M1002 and2_9/inverter_0/in G2 and2_9/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1003 and2_9/inverter_0/in P3 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1004 and2_9/a_13_n58# P3 or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1005 vdd G2 and2_9/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1006 or2_0/A_bar G0 or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1007 or2_0/B_bar or2_0/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1008 or2_0/B_bar or2_0/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1009 C1 or2_0/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1010 vdd or2_0/B_bar C1 vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1011 or2_0/a_51_35# or2_0/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1012 C1 or2_0/B_bar or2_0/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1013 or2_0/A_bar G0 vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1014 and2_12/A and2_10/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1015 and2_12/A and2_10/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1016 and2_10/inverter_0/in P2 and2_10/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1017 and2_10/inverter_0/in P3 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1018 and2_10/a_13_n58# P3 or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1019 vdd P2 and2_10/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1020 or2_1/A_bar G1 or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1021 or2_1/B_bar or2_1/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1022 or2_1/B_bar or2_1/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1023 or2_2/A or2_1/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1024 vdd or2_1/B_bar or2_2/A vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1025 or2_1/a_51_35# or2_1/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1026 or2_2/A or2_1/B_bar or2_1/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1027 or2_1/A_bar G1 vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1028 or2_7/B and2_11/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1029 or2_7/B and2_11/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1030 and2_11/inverter_0/in G1 and2_11/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1031 and2_11/inverter_0/in and2_12/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1032 and2_11/a_13_n58# and2_12/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1033 vdd G1 and2_11/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1034 or2_2/A_bar or2_2/A or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1035 or2_2/B_bar or2_2/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1036 or2_2/B_bar or2_2/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1037 C2 or2_2/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1038 vdd or2_2/B_bar C2 vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1039 or2_2/a_51_35# or2_2/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1040 C2 or2_2/B_bar or2_2/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1041 or2_2/A_bar or2_2/A vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1042 and2_14/A and2_12/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1043 and2_14/A and2_12/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1044 and2_12/inverter_0/in P1 and2_12/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1045 and2_12/inverter_0/in and2_12/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1046 and2_12/a_13_n58# and2_12/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1047 vdd P1 and2_12/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1048 or2_3/A_bar G2 or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1049 or2_3/B_bar or2_3/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1050 or2_3/B_bar or2_3/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1051 or2_4/A or2_3/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1052 vdd or2_3/B_bar or2_4/A vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1053 or2_3/a_51_35# or2_3/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1054 or2_4/A or2_3/B_bar or2_3/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1055 or2_3/A_bar G2 vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1056 or2_8/B and2_13/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1057 or2_8/B and2_13/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1058 and2_13/inverter_0/in G0 and2_13/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1059 and2_13/inverter_0/in and2_14/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1060 and2_13/a_13_n58# and2_14/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1061 vdd G0 and2_13/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1062 or2_5/A_bar or2_5/A or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1063 or2_5/B_bar or2_5/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1064 or2_5/B_bar or2_5/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1065 C3 or2_5/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1066 vdd or2_5/B_bar C3 vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1067 or2_5/a_51_35# or2_5/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1068 C3 or2_5/B_bar or2_5/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1069 or2_5/A_bar or2_5/A vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1070 or2_4/A_bar or2_4/A or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1071 or2_4/B_bar or2_4/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1072 or2_4/B_bar or2_4/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1073 or2_5/A or2_4/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1074 vdd or2_4/B_bar or2_5/A vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1075 or2_4/a_51_35# or2_4/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1076 or2_5/A or2_4/B_bar or2_4/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1077 or2_4/A_bar or2_4/A vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1078 or2_6/A_bar G3 or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1079 or2_6/B_bar or2_6/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1080 or2_6/B_bar or2_6/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1081 or2_7/A or2_6/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1082 vdd or2_6/B_bar or2_7/A vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1083 or2_6/a_51_35# or2_6/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1084 or2_7/A or2_6/B_bar or2_6/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1085 or2_6/A_bar G3 vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1086 and2_15/A and2_14/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1087 and2_15/A and2_14/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1088 and2_14/inverter_0/in P0 and2_14/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1089 and2_14/inverter_0/in and2_14/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1090 and2_14/a_13_n58# and2_14/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1091 vdd P0 and2_14/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1092 or2_7/A_bar or2_7/A or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1093 or2_7/B_bar or2_7/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1094 or2_7/B_bar or2_7/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1095 or2_8/A or2_7/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1096 vdd or2_7/B_bar or2_8/A vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1097 or2_7/a_51_35# or2_7/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1098 or2_8/A or2_7/B_bar or2_7/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1099 or2_7/A_bar or2_7/A vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1100 or2_9/B and2_15/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1101 or2_9/B and2_15/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1102 and2_15/inverter_0/in C0 and2_15/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1103 and2_15/inverter_0/in and2_15/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1104 and2_15/a_13_n58# and2_15/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1105 vdd C0 and2_15/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1106 or2_8/A_bar or2_8/A or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1107 or2_8/B_bar or2_8/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1108 or2_8/B_bar or2_8/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1109 or2_9/A or2_8/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1110 vdd or2_8/B_bar or2_9/A vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1111 or2_8/a_51_35# or2_8/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1112 or2_9/A or2_8/B_bar or2_8/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1113 or2_8/A_bar or2_8/A vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1114 or2_9/A_bar or2_9/A or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1115 or2_9/B_bar or2_9/B or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1116 or2_9/B_bar or2_9/B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1117 C4 or2_9/A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1118 vdd or2_9/B_bar C4 vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1119 or2_9/a_51_35# or2_9/A_bar or2_9/gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1120 C4 or2_9/B_bar or2_9/a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1121 or2_9/A_bar or2_9/A vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1122 or2_0/B and2_0/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1123 or2_0/B and2_0/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1124 and2_0/inverter_0/in C0 and2_0/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1125 and2_0/inverter_0/in P0 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1126 and2_0/a_13_n58# P0 or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1127 vdd C0 and2_0/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1128 or2_1/B and2_1/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1129 or2_1/B and2_1/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1130 and2_1/inverter_0/in G0 and2_1/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1131 and2_1/inverter_0/in P1 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1132 and2_1/a_13_n58# P1 or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1133 vdd G0 and2_1/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1134 and2_3/A and2_2/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1135 and2_3/A and2_2/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1136 and2_2/inverter_0/in P0 and2_2/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1137 and2_2/inverter_0/in P1 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1138 and2_2/a_13_n58# P1 or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1139 vdd P0 and2_2/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1140 or2_3/B and2_4/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1141 or2_3/B and2_4/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1142 and2_4/inverter_0/in G1 and2_4/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1143 and2_4/inverter_0/in P2 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1144 and2_4/a_13_n58# P2 or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1145 vdd G1 and2_4/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1146 or2_2/B and2_3/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1147 or2_2/B and2_3/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1148 and2_3/inverter_0/in C0 and2_3/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1149 and2_3/inverter_0/in and2_3/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1150 and2_3/a_13_n58# and2_3/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1151 vdd C0 and2_3/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1152 and2_7/A and2_5/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1153 and2_7/A and2_5/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1154 and2_5/inverter_0/in P1 and2_5/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1155 and2_5/inverter_0/in P2 vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1156 and2_5/a_13_n58# P2 or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1157 vdd P1 and2_5/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1158 or2_4/B and2_6/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1159 or2_4/B and2_6/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1160 and2_6/inverter_0/in G0 and2_6/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1161 and2_6/inverter_0/in and2_7/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1162 and2_6/a_13_n58# and2_7/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1163 vdd G0 and2_6/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1164 and2_8/A and2_7/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1165 and2_8/A and2_7/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1166 and2_7/inverter_0/in P0 and2_7/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1167 and2_7/inverter_0/in and2_7/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1168 and2_7/a_13_n58# and2_7/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1169 vdd P0 and2_7/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+M1170 or2_5/B and2_8/inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+M1171 or2_5/B and2_8/inverter_0/in or2_9/gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1172 and2_8/inverter_0/in C0 and2_8/a_13_n58# Gnd cmosn w=19 l=2 ad=95 pd=48 as=570 ps=98
+M1173 and2_8/inverter_0/in and2_8/A vdd vdd cmosp w=33 l=2 ad=990 pd=126 as=0 ps=0
+M1174 and2_8/a_13_n58# and2_8/A or2_9/gnd Gnd cmosn w=19 l=2 ad=0 pd=0 as=0 ps=0
+M1175 vdd C0 and2_8/inverter_0/in vdd cmosp w=33 l=2 ad=0 pd=0 as=0 ps=0
+C0 P1 G1 19.54fF
+C1 or2_9/gnd G0 2.29fF
+C2 C0 P0 22.71fF
+C3 or2_9/B or2_9/gnd 4.99fF
+C4 C0 or2_9/gnd 2.57fF
+C5 or2_3/B P3 4.98fF
+C6 or2_1/B P3 2.86fF
+C7 P1 G0 20.68fF
+C8 C0 G0 21.75fF
+C9 or2_9/gnd vdd 4.56fF
+C10 P3 G2 17.20fF
+C11 P0 or2_9/gnd 24.51fF
+C12 P2 G2 17.30fF
+C13 P2 G1 18.46fF
+C14 or2_5/B Gnd 4.33fF
+C15 and2_8/A Gnd 3.20fF
+C16 or2_4/B Gnd 4.71fF
+C17 and2_7/A Gnd 5.24fF
+C18 or2_2/B Gnd 3.97fF
+C19 or2_3/B Gnd 4.80fF
+C20 and2_3/A Gnd 3.19fF
+C21 or2_1/B Gnd 4.13fF
+C22 or2_9/gnd Gnd 15.79fF
+C23 or2_0/B Gnd 3.47fF
+C24 vdd Gnd 77.13fF
+C25 or2_9/B Gnd 3.84fF
+C26 and2_15/A Gnd 2.38fF
+C27 or2_5/A Gnd 2.36fF
+C28 or2_8/B Gnd 4.32fF
+C29 or2_4/A Gnd 2.34fF
+C30 and2_14/A Gnd 4.36fF
+C31 or2_7/B Gnd 4.90fF
+C32 or2_2/A Gnd 2.36fF
+C33 and2_12/A Gnd 4.63fF
+C34 or2_6/B Gnd 5.44fF
+
+* Ground of the extracted block
+Vss or2_9/gnd 0 0
+
+* Output Loads
+CL1 C1 0 1f
+CL2 C2 0 1f
+CL3 C3 0 1f
+CL4 C4 0 1f
+
+.control
+    tran 1p 40n
+
+    * Carry propagation delay measurements
+    meas tran tc1_rise TRIG v(C0) VAL=0.9 RISE=1 TARG v(C1) VAL=0.9 RISE=1
+    meas tran tc1_fall TRIG v(C0) VAL=0.9 FALL=1 TARG v(C1) VAL=0.9 FALL=1
+
+    meas tran tc2_rise TRIG v(C0) VAL=0.9 RISE=1 TARG v(C2) VAL=0.9 RISE=1
+    meas tran tc2_fall TRIG v(C0) VAL=0.9 FALL=1 TARG v(C2) VAL=0.9 FALL=1
+
+    meas tran tc3_rise TRIG v(C0) VAL=0.9 RISE=1 TARG v(C3) VAL=0.9 RISE=1
+    meas tran tc3_fall TRIG v(C0) VAL=0.9 FALL=1 TARG v(C3) VAL=0.9 FALL=1
+
+    meas tran tc4_rise TRIG v(C0) VAL=0.9 RISE=1 TARG v(C4) VAL=0.9 RISE=1
+    meas tran tc4_fall TRIG v(C0) VAL=0.9 FALL=1 TARG v(C4) VAL=0.9 FALL=1
+
+    * Average power
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=2n TO=38n
+
+    * Plot all carry signals
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout Output Waveforms of Carry Block'
+    plot v(C0) v(C1)+2 v(C2)+4 v(C3)+6 v(C4)+8
+.endc
+
+.end

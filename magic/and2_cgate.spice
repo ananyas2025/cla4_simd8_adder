@@ -1,0 +1,17 @@
+* SPICE3 file created from and2_cgate.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 inverter_0/out nand2_0/Y nand2_0/vdd nand2_0/vdd pfet w=23 l=2
++  ad=115 pd=56 as=345 ps=168
+M1001 inverter_0/out nand2_0/Y nand2_0/gnd Gnd nfet w=9 l=2
++  ad=45 pd=28 as=140 ps=76
+M1002 nand2_0/Y nand2_0/B nand2_0/a_13_n39# Gnd nfet w=19 l=2
++  ad=95 pd=48 as=190 ps=58
+M1003 nand2_0/Y nand2_0/A nand2_0/vdd nand2_0/vdd pfet w=23 l=2
++  ad=230 pd=66 as=0 ps=0
+M1004 nand2_0/vdd nand2_0/B nand2_0/Y nand2_0/vdd pfet w=23 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 nand2_0/a_13_n39# nand2_0/A nand2_0/gnd Gnd nfet w=19 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 nand2_0/vdd Gnd 2.53fF

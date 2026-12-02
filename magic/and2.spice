@@ -1,0 +1,17 @@
+* SPICE3 file created from and2_g.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 inverter_0/out inverter_0/in inverter_0/vdd inverter_0/vdd pfet w=23 l=2
++  ad=115 pd=56 as=256 ps=123
+M1001 inverter_0/out inverter_0/in inverter_0/gnd Gnd nfet w=9 l=2
++  ad=45 pd=28 as=116 ps=57
+M1002 inverter_0/in B a_13_n58# Gnd nfet w=19 l=2
++  ad=95 pd=48 as=570 ps=98
+M1003 inverter_0/in A inverter_0/vdd inverter_0/vdd pfet w=33 l=2
++  ad=990 pd=126 as=0 ps=0
+M1004 a_13_n58# A inverter_0/gnd Gnd nfet w=19 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 inverter_0/vdd B inverter_0/in inverter_0/vdd pfet w=33 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 inverter_0/vdd Gnd 4.06fF

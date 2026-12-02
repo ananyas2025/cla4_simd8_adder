@@ -1,0 +1,12 @@
+* SPICE3 file created from nand2.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 Y B a_13_n39# Gnd nfet w=19 l=2
++  ad=95 pd=48 as=190 ps=58
+M1001 Y A vdd vdd pfet w=23 l=2
++  ad=230 pd=66 as=230 ps=112
+M1002 vdd B Y vdd pfet w=23 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 a_13_n39# A gnd Gnd nfet w=19 l=2
++  ad=0 pd=0 as=95 ps=48

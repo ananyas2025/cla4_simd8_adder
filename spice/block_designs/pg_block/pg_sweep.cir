@@ -1,0 +1,163 @@
+* P/G Block - Optimisation
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Initial transistor widths
+.param WXP=0.45u
+.param WXN=0.27u
+
+.param WGP=2.88u
+.param WGN=1.62u
+
+.param WIP=1.8u
+.param WIN=0.72u
+
+* Input bit waveforms
+VA0 A0 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB0 B0 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VA1 A1 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB1 B1 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VA2 A2 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB2 B2 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VA3 A3 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB3 B3 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+* Propagate block
+XP0 A0 B0 P0 vdd XOR2 Wn={WXN} Wp={WXP}
+XP1 A1 B1 P1 vdd XOR2 Wn={WXN} Wp={WXP}
+XP2 A2 B2 P2 vdd XOR2 Wn={WXN} Wp={WXP}
+XP3 A3 B3 P3 vdd XOR2 Wn={WXN} Wp={WXP}
+
+* Generate block
+XG0 A0 B0 G0 vdd AND2 Wn={WGN} Wp={WGP} Wni={WIN} Wpi={WIP}
+XG1 A1 B1 G1 vdd AND2 Wn={WGN} Wp={WGP} Wni={WIN} Wpi={WIP}
+XG2 A2 B2 G2 vdd AND2 Wn={WGN} Wp={WGP} Wni={WIN} Wpi={WIP}
+XG3 A3 B3 G3 vdd AND2 Wn={WGN} Wp={WGP} Wni={WIN} Wpi={WIP}
+
+* Output loads
+CP0 P0 0 1f
+CP1 P1 0 1f
+CP2 P2 0 1f
+CP3 P3 0 1f
+
+CG0 G0 0 1f
+CG1 G1 0 1f
+CG2 G2 0 1f
+CG3 G3 0 1f
+
+.control
+    * Create CSV file
+    echo WXP_um,WXN_um,WGP_um,WGN_um,WIP_um,WIN_um,P_worst_ps,G_worst_ps,PG_worst_ps,Pavg_uW > pg_sweep.csv
+
+    * XOR PMOS is fixed at 0.45um
+    let wxp_um = 0.45
+    let wxp = wxp_um*1e-6
+
+    * Sweep XOR NMOS width
+    let j = 0
+    while j < 2
+        let wxn_um = 0.27 + 0.09*j
+        let wxn = wxn_um*1e-6
+
+        * Sweep AND NAND PMOS width
+        let k = 0
+        while k < 3
+            let wgp_um = 2.88 + 0.09*k
+            let wgp = wgp_um*1e-6
+
+            * Sweep AND NAND NMOS width
+            let l = 0
+            while l < 3
+                let wgn_um = 1.62 + 0.09*l
+                let wgn = wgn_um*1e-6
+
+                * Sweep inverter PMOS width
+                let m = 0
+                while m < 3
+                    let wip_um = 1.80 + 0.27*m
+                    let wip = wip_um*1e-6
+
+                    * Sweep inverter NMOS width
+                    let n = 0
+                    while n < 3
+                        let win_um = 0.72 + 0.09*n
+                        let win = win_um*1e-6
+
+                        * Apply new widths
+                        alterparam WXP = $&wxp
+                        alterparam WXN = $&wxn
+                        alterparam WGP = $&wgp
+                        alterparam WGN = $&wgn
+                        alterparam WIP = $&wip
+                        alterparam WIN = $&win
+
+                        reset
+
+                        tran 1p 40n
+
+                        * P propagation delays
+                        meas tran tpLH_Brise TRIG v(B0) VAL=0.9 RISE=1 TD=4n TARG v(P0) VAL=0.9 RISE=1 TD=4n
+                        meas tran tpHL_Arise TRIG v(A0) VAL=0.9 RISE=1 TD=9n TARG v(P0) VAL=0.9 FALL=1 TD=9n
+                        meas tran tpLH_Bfall TRIG v(B0) VAL=0.9 FALL=1 TD=14n TARG v(P0) VAL=0.9 RISE=1 TD=14n
+                        meas tran tpHL_Afall TRIG v(A0) VAL=0.9 FALL=1 TD=19n TARG v(P0) VAL=0.9 FALL=1 TD=19n
+                        meas tran tpHL_Brise TRIG v(B0) VAL=0.9 RISE=1 TD=24n TARG v(P0) VAL=0.9 FALL=1 TD=24n
+                        meas tran tpLH_Afall TRIG v(A0) VAL=0.9 FALL=1 TD=29n TARG v(P0) VAL=0.9 RISE=1 TD=29n
+                        meas tran tpHL_Bfall TRIG v(B0) VAL=0.9 FALL=1 TD=34n TARG v(P0) VAL=0.9 FALL=1 TD=34n
+                        meas tran tpLH_Arise TRIG v(A0) VAL=0.9 RISE=1 TD=21n TARG v(P0) VAL=0.9 RISE=1 TD=21n
+
+                        * G propagation delays
+                        meas tran tgLH_Arise TRIG v(A0) VAL=0.9 RISE=1 TD=9n TARG v(G0) VAL=0.9 RISE=1 TD=9n
+                        meas tran tgHL_Bfall TRIG v(B0) VAL=0.9 FALL=1 TD=14n TARG v(G0) VAL=0.9 FALL=1 TD=14n
+                        meas tran tgLH_Brise TRIG v(B0) VAL=0.9 RISE=1 TD=24n TARG v(G0) VAL=0.9 RISE=1 TD=24n
+                        meas tran tgHL_Afall TRIG v(A0) VAL=0.9 FALL=1 TD=29n TARG v(G0) VAL=0.9 FALL=1 TD=29n
+
+                        * Worst-case P delay
+                        let p1 = max(tpLH_Brise,tpHL_Arise)
+                        let p2 = max(tpLH_Bfall,tpHL_Afall)
+                        let p3 = max(tpHL_Brise,tpLH_Afall)
+                        let p4 = max(tpHL_Bfall,tpLH_Arise)
+                        let pworst = max(max(p1,p2),max(p3,p4))
+
+                        * Worst-case G delay
+                        let g1 = max(tgLH_Arise,tgHL_Bfall)
+                        let g2 = max(tgLH_Brise,tgHL_Afall)
+                        let gworst = max(g1,g2)
+
+                        * Worst-case P/G delay
+                        let pgworst = max(pworst,gworst)
+
+                        * Average power
+                        let pwr = -v(vdd)*i(VDD)
+                        meas tran pavg AVG pwr FROM=2.05n TO=37.05n
+
+                        * Convert units
+                        let pworst_ps = pworst*1e12
+                        let gworst_ps = gworst*1e12
+                        let pgworst_ps = pgworst*1e12
+                        let pavg_uW = pavg*1e6
+
+                        * Store results in CSV
+                        echo $&wxp_um,$&wxn_um,$&wgp_um,$&wgn_um,$&wip_um,$&win_um,$&pworst_ps,$&gworst_ps,$&pgworst_ps,$&pavg_uW >> pg_sweep.csv
+
+                        let n = n + 1
+                    end
+                    let m = m + 1
+                end
+                let l = l + 1
+            end
+            let k = k + 1
+        end
+        let j = j + 1
+    end
+.endc
+
+.end

@@ -1,0 +1,73 @@
+* TSPC D Flip-Flop - Post-Layout Characterisation
+
+.option scale=0.09u
+
+.include "../TSMC_180nm.txt"
+.include "../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Test input signals
+VD D 0 PWL(0 0 17n 0 17.1n 1.8 36n 1.8 36.1n 0 60n 0)
+V_clk CLK 0 PULSE(0 1.8 5n 100p 100p 5n 10n)
+
+* MAGIC-extracted TSPC D flip-flop circuit
+M1000 Q inverter_0/in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=250 ps=140
+M1001 Q inverter_0/in gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=105 ps=82
+M1002 a_38_14# a_13_n17# a_38_n17# Gnd cmosn w=4 l=2 ad=20 pd=18 as=16 ps=16
+M1003 inverter_0/in CLK a_63_n17# Gnd cmosn w=4 l=2 ad=20 pd=18 as=16 ps=16
+M1004 a_38_14# CLK vdd vdd cmosp w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1005 a_13_n17# D gnd Gnd cmosn w=4 l=2 ad=20 pd=18 as=0 ps=0
+M1006 a_13_n17# CLK a_13_14# vdd cmosp w=9 l=2 ad=45 pd=28 as=54 ps=30
+M1007 a_38_n17# CLK gnd Gnd cmosn w=4 l=2 ad=0 pd=0 as=0 ps=0
+M1008 inverter_0/in a_38_14# vdd vdd cmosp w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1009 a_63_n17# a_38_14# gnd Gnd cmosn w=4 l=2 ad=0 pd=0 as=0 ps=0
+M1010 a_13_14# D vdd vdd cmosp w=9 l=2 ad=0 pd=0 as=0 ps=0
+C0 vdd Gnd 4.13fF
+
+* Capacitive load
+CLOAD Q 0 1f
+
+.tran 1p 60n 0 1p
+
+.control
+    tran 1p 60n 0 1p
+
+    * Clock-to-Q delay
+    meas tran tcq_rise TRIG v(CLK) VAL=0.9 RISE=3 TARG v(Q) VAL=0.9 RISE=1
+    meas tran tcq_fall TRIG v(CLK) VAL=0.9 RISE=5 TARG v(Q) VAL=0.9 FALL=2
+
+    * Convert delays to picoseconds
+    let tcq_rise_ps = tcq_rise * 1e12
+    let tcq_fall_ps = tcq_fall * 1e12
+    let tcq_worst_ps = max(tcq_rise_ps, tcq_fall_ps)
+
+    * Average power
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=2n TO=58n
+
+    * Convert average power to microwatts
+    let pavg_uW = pavg * 1e6
+
+    * Display results
+    print tcq_rise_ps
+    print tcq_fall_ps
+    print tcq_worst_ps
+    print pavg_uW
+
+    * Plot signals
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout TSPC DFF Functional Verification'
+    plot v(CLK)+4 v(D)+2 v(Q)
+.endc
+
+.end

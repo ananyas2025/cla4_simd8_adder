@@ -1,0 +1,88 @@
+* D Flip-Flop - C2MOS Implementation
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Test input signals
+VD D 0 PWL(0 0 12n 0 12.1n 1.8 22n 1.8 22.1n 0 40n 0)
+V_clk CLK 0 PULSE(0 1.8 5n 100p 100p 5n 10n)
+
+* Initial transistor widths
+.param Wp=0.81u
+.param Wn=0.36u
+
+* Master
+Mp1 N1 D vdd vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+Mp2 Q1 CLK N1 vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+
+Mn1 N2 D 0 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+Mn2 Q1 CLK_bar N2 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+
+X1 CLK CLK_bar vdd INV
+
+* Slave
+Mp3 N3 Q1 vdd vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+Mp4 Q2 CLK_bar N3 vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+
+Mn3 N4 Q1 0 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+Mn4 Q2 CLK N4 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+
+* Level-restoring inverters at DFF output
+X2 Q2 Q2_bar vdd INV
+X3 Q2_bar Q vdd INV
+
+* Capacitive load
+CLOAD Q 0 1f
+
+.control
+    tran 1p 40n 0 1p
+
+    * Internal C2MOS clock-to-Q delay
+    meas tran tcq_core_rise TRIG v(CLK) VAL=0.9 RISE=2 TARG v(Q2) VAL=0.9 RISE=1
+    meas tran tcq_core_fall TRIG v(CLK) VAL=0.9 RISE=3 TARG v(Q2) VAL=0.9 FALL=1
+
+    * Final DFF clock-to-Q delay (including output buffers)
+    meas tran tcq_rise TRIG v(CLK) VAL=0.9 RISE=2 TARG v(Q) VAL=0.9 RISE=1
+    meas tran tcq_fall TRIG v(CLK) VAL=0.9 RISE=3 TARG v(Q) VAL=0.9 FALL=1
+
+    * Convert delays to picoseconds
+    let tcq_rise_ps = tcq_rise * 1e12
+    let tcq_fall_ps = tcq_fall * 1e12
+    let tcq_worst_ps = max(tcq_rise_ps, tcq_fall_ps)
+
+    let tcq_core_rise_ps = tcq_core_rise * 1e12
+    let tcq_core_fall_ps = tcq_core_fall * 1e12
+
+    * Average power
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=2n TO=38n
+
+    * Convert average power to microwatts
+    let pavg_uW = pavg * 1e6
+
+    * Display results
+    print tcq_core_rise_ps
+    print tcq_core_fall_ps
+    print tcq_rise_ps
+    print tcq_fall_ps
+    print tcq_worst_ps
+    print pavg_uW
+
+    * Plot signals
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Part I Q3 - C2MOS DFF Functional Verification'
+    plot v(CLK)+4 v(D)+2 v(Q)
+.endc
+
+.end

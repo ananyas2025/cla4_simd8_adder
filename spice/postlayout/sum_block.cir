@@ -1,0 +1,109 @@
+* Sum Block - Post-Layout Characterisation
+
+.option scale=0.09u
+
+.include "../TSMC_180nm.txt"
+.include "../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Input Signals
+VP0 P0 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC0 C0 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP1 P1 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC1 C1 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP2 P2 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC2 C2 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP3 P3 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC3 C3 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+* MAGIC-extracted sum block circuit
+M1000 S0 P0 C0 vdd cmosp w=4 l=2 ad=56 pd=36 as=24 ps=20
+M1001 C0 xor2_sum_0/A_bar S0 Gnd cmosn w=4 l=2 ad=20 pd=18 as=52 ps=34
+M1002 xor2_sum_0/B_bar xor2_sum_0/A_bar S0 vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1003 vdd P0 xor2_sum_0/A_bar vdd cmosp w=23 l=2 ad=920 pd=448 as=115 ps=56
+M1004 S0 P0 xor2_sum_0/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1005 gnd C0 xor2_sum_0/B_bar Gnd cmosn w=9 l=2 ad=360 pd=224 as=0 ps=0
+M1006 gnd P0 xor2_sum_0/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1007 vdd C0 xor2_sum_0/B_bar vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1008 S1 P1 C1 vdd cmosp w=4 l=2 ad=56 pd=36 as=24 ps=20
+M1009 C1 xor2_sum_1/A_bar S1 Gnd cmosn w=4 l=2 ad=20 pd=18 as=52 ps=34
+M1010 xor2_sum_1/B_bar xor2_sum_1/A_bar S1 vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1011 vdd P1 xor2_sum_1/A_bar vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1012 S1 P1 xor2_sum_1/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1013 gnd C1 xor2_sum_1/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1014 gnd P1 xor2_sum_1/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1015 vdd C1 xor2_sum_1/B_bar vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1016 S2 P2 C2 vdd cmosp w=4 l=2 ad=56 pd=36 as=24 ps=20
+M1017 C2 xor2_sum_2/A_bar S2 Gnd cmosn w=4 l=2 ad=20 pd=18 as=52 ps=34
+M1018 xor2_sum_2/B_bar xor2_sum_2/A_bar S2 vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1019 vdd P2 xor2_sum_2/A_bar vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1020 S2 P2 xor2_sum_2/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1021 gnd C2 xor2_sum_2/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1022 gnd P2 xor2_sum_2/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1023 vdd C2 xor2_sum_2/B_bar vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1024 S3 P3 C3 vdd cmosp w=4 l=2 ad=56 pd=36 as=24 ps=20
+M1025 C3 xor2_sum_3/A_bar S3 Gnd cmosn w=4 l=2 ad=20 pd=18 as=52 ps=34
+M1026 xor2_sum_3/B_bar xor2_sum_3/A_bar S3 vdd cmosp w=4 l=2 ad=139 pd=76 as=0 ps=0
+M1027 vdd P3 xor2_sum_3/A_bar vdd cmosp w=23 l=2 ad=0 pd=0 as=115 ps=56
+M1028 S3 P3 xor2_sum_3/B_bar Gnd cmosn w=4 l=2 ad=0 pd=0 as=65 ps=46
+M1029 gnd C3 xor2_sum_3/B_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=0 ps=0
+M1030 gnd P3 xor2_sum_3/A_bar Gnd cmosn w=9 l=2 ad=0 pd=0 as=45 ps=28
+M1031 vdd C3 xor2_sum_3/B_bar vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+C0 vdd Gnd 13.43fF
+
+* Output Loads
+CS0 S0 0 1f
+CS1 S1 0 1f
+CS2 S2 0 1f
+CS3 S3 0 1f
+
+.control
+    tran 1p 40n
+
+    * XOR propagation delays
+    meas tran tpLH_Brise TRIG v(C0) VAL=0.9 RISE=1 TD=4n TARG v(S0) VAL=0.9 RISE=1 TD=4n
+    meas tran tpHL_Arise TRIG v(P0) VAL=0.9 RISE=1 TD=9n TARG v(S0) VAL=0.9 FALL=1 TD=9n
+    meas tran tpLH_Bfall TRIG v(C0) VAL=0.9 FALL=1 TD=14n TARG v(S0) VAL=0.9 RISE=1 TD=14n
+    meas tran tpHL_Afall TRIG v(P0) VAL=0.9 FALL=1 TD=19n TARG v(S0) VAL=0.9 FALL=1 TD=19n
+    meas tran tpLH_A22rise TRIG v(P0) VAL=0.9 RISE=1 TD=21n TARG v(S0) VAL=0.9 RISE=1 TD=21n
+    meas tran tpHL_B25rise TRIG v(C0) VAL=0.9 RISE=1 TD=24n TARG v(S0) VAL=0.9 FALL=1 TD=24n
+    meas tran tpLH_A30fall TRIG v(P0) VAL=0.9 FALL=1 TD=29n TARG v(S0) VAL=0.9 RISE=1 TD=29n
+    meas tran tpHL_B35fall TRIG v(C0) VAL=0.9 FALL=1 TD=34n TARG v(S0) VAL=0.9 FALL=1 TD=34n
+
+    * Worst-case delay across all eight transitions
+    let t1 = max(tpLH_Brise,tpHL_Arise)
+    let t2 = max(tpLH_Bfall,tpHL_Afall)
+    let t3 = max(tpLH_A22rise,tpHL_B25rise)
+    let t4 = max(tpLH_A30fall,tpHL_B35fall)
+
+    let tworst = max(max(t1,t2),max(t3,t4))
+
+    * Average power over the same 35 ns window
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=2.05n TO=37.05n
+
+    * Convert units
+    let tworst_ps = tworst*1e12
+    let pavg_uW = pavg*1e6
+
+    print tworst_ps pavg_uW
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout Output Waveforms of Sum Block (Bit 0)'
+    plot v(P0) v(C0)+2 v(S0)+4
+.endc
+
+.end

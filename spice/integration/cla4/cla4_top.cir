@@ -1,0 +1,183 @@
+* 4-bit CLA Adder - Complete Registered Circuit
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+.include "../../cla4_blocks.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Clock signal
+V_clk CLK 0 PULSE(0 1.8 5n 100p 100p 5n 10n)
+
+* Input bit waveforms
+VA0 A0 0 PWL(0 1.8 9.9n 1.8 10n 1.8 19.9n 1.8 20n 1.8 29.9n 1.8 30n 0 39.9n 0 40n 1.8 49.9n 1.8 50n 0 59.9n 0 60n 1.8 69.9n 1.8 70n 1.8 79.9n 1.8 80n 0 89.9n 0 90n 1.8 99.9n 1.8 100n 1.8 109.9n 1.8 110n 0 140n 0)
+VA1 A1 0 PWL(0 1.8 9.9n 1.8 10n 1.8 19.9n 1.8 20n 1.8 29.9n 1.8 30n 1.8 39.9n 1.8 40n 1.8 49.9n 1.8 50n 1.8 59.9n 1.8 60n 1.8 69.9n 1.8 70n 0 79.9n 0 80n 1.8 89.9n 1.8 90n 1.8 99.9n 1.8 100n 1.8 109.9n 1.8 110n 0 140n 0)
+VA2 A2 0 PWL(0 1.8 9.9n 1.8 10n 1.8 19.9n 1.8 20n 1.8 29.9n 1.8 30n 1.8 39.9n 1.8 40n 1.8 49.9n 1.8 50n 1.8 59.9n 1.8 60n 1.8 69.9n 1.8 70n 0 79.9n 0 80n 0 89.9n 0 90n 1.8 99.9n 1.8 100n 0 109.9n 0 110n 0 140n 0)
+VA3 A3 0 PWL(0 1.8 9.9n 1.8 10n 1.8 19.9n 1.8 20n 1.8 29.9n 1.8 30n 1.8 39.9n 1.8 40n 1.8 49.9n 1.8 50n 1.8 59.9n 1.8 60n 0 69.9n 0 70n 1.8 79.9n 1.8 80n 1.8 89.9n 1.8 90n 1.8 99.9n 1.8 100n 0 109.9n 0 110n 0 140n 0)
+
+VB0 B0 0 PWL(0 0 9.9n 0 10n 0 19.9n 0 20n 0 29.9n 0 30n 1.8 39.9n 1.8 40n 1.8 49.9n 1.8 50n 1.8 59.9n 1.8 60n 0 69.9n 0 70n 0 79.9n 0 80n 1.8 89.9n 1.8 90n 1.8 99.9n 1.8 100n 1.8 109.9n 1.8 110n 0 140n 0)
+VB1 B1 0 PWL(0 0 9.9n 0 10n 0 19.9n 0 20n 0 29.9n 0 30n 0 39.9n 0 40n 0 49.9n 0 50n 0 59.9n 0 60n 1.8 69.9n 1.8 70n 1.8 79.9n 1.8 80n 0 89.9n 0 90n 1.8 99.9n 1.8 100n 0 109.9n 0 110n 0 140n 0)
+VB2 B2 0 PWL(0 0 9.9n 0 10n 0 19.9n 0 20n 0 29.9n 0 30n 0 39.9n 0 40n 0 49.9n 0 50n 0 59.9n 0 60n 1.8 69.9n 1.8 70n 1.8 79.9n 1.8 80n 1.8 89.9n 1.8 90n 1.8 99.9n 1.8 100n 1.8 109.9n 1.8 110n 0 140n 0)
+VB3 B3 0 PWL(0 0 9.9n 0 10n 0 19.9n 0 20n 0 29.9n 0 30n 0 39.9n 0 40n 0 49.9n 0 50n 0 59.9n 0 60n 0 69.9n 0 70n 0 79.9n 0 80n 0 89.9n 0 90n 1.8 99.9n 1.8 100n 0 109.9n 0 110n 0 140n 0)
+
+* Initial carry input
+VC0 C0 0 PWL(0 0 9.9n 0 10n 1.8 19.9n 1.8 20n 0 29.9n 0 30n 0 39.9n 0 40n 0 49.9n 0 50n 0 59.9n 0 60n 0 69.9n 0 70n 1.8 79.9n 1.8 80n 0 89.9n 0 90n 1.8 99.9n 1.8 100n 0 109.9n 0 110n 0 140n 0)
+
+* Input registers
+XDA0 A0 CLK QA0 vdd TSPC_DFF
+XDA1 A1 CLK QA1 vdd TSPC_DFF
+XDA2 A2 CLK QA2 vdd TSPC_DFF
+XDA3 A3 CLK QA3 vdd TSPC_DFF
+
+XDB0 B0 CLK QB0 vdd TSPC_DFF
+XDB1 B1 CLK QB1 vdd TSPC_DFF
+XDB2 B2 CLK QB2 vdd TSPC_DFF
+XDB3 B3 CLK QB3 vdd TSPC_DFF
+
+XDC0 C0 CLK QC0 vdd TSPC_DFF
+
+* 4-bit CLA Adder
+XCLA QA0 QA1 QA2 QA3 QB0 QB1 QB2 QB3 QC0 S0 S1 S2 S3 C4 vdd CLA4
+
+* Output registers
+XDS0 S0 CLK QS0 vdd TSPC_DFF
+XDS1 S1 CLK QS1 vdd TSPC_DFF
+XDS2 S2 CLK QS2 vdd TSPC_DFF
+XDS3 S3 CLK QS3 vdd TSPC_DFF
+XDC4 C4 CLK QC4 vdd TSPC_DFF
+
+* Output loads - specified Wp/Wn = 20λ/10λ inverter
+XL0 QS0 SB0 vdd LOAD_INV
+XL1 QS1 SB1 vdd LOAD_INV
+XL2 QS2 SB2 vdd LOAD_INV
+XL3 QS3 SB3 vdd LOAD_INV
+XL4 QC4 CB4 vdd LOAD_INV
+
+.control
+    tran 1p 140n
+
+    * Clock-to-Q delay of the input DFF driving the CLA (QC0)
+    meas tran tcq_in_rise TRIG v(CLK) VAL=0.9 RISE=1 TD=14n TARG v(QC0) VAL=0.9 RISE=1 TD=14n
+    meas tran tcq_in_fall TRIG v(CLK) VAL=0.9 RISE=1 TD=24n TARG v(QC0) VAL=0.9 FALL=1 TD=24n
+
+    * Clock-to-Q delay of the output DFF driving the load inverter (QC4)
+    meas tran tcq_out_rise TRIG v(CLK) VAL=0.9 RISE=1 TD=24n TARG v(QC4) VAL=0.9 RISE=1 TD=24n
+    meas tran tcq_out_fall TRIG v(CLK) VAL=0.9 RISE=1 TD=34n TARG v(QC4) VAL=0.9 FALL=1 TD=34n
+
+    * Launch-edge to CLA output delay: carry-in path
+    meas tran tp_c0r_s1 TRIG v(CLK) VAL=0.9 RISE=1 TD=14n TARG v(S1) VAL=0.9 FALL=1 TD=14n
+    meas tran tp_c0r_s2 TRIG v(CLK) VAL=0.9 RISE=1 TD=14n TARG v(S2) VAL=0.9 FALL=1 TD=14n
+    meas tran tp_c0r_s3 TRIG v(CLK) VAL=0.9 RISE=1 TD=14n TARG v(S3) VAL=0.9 FALL=1 TD=14n
+    meas tran tp_c0r_c4 TRIG v(CLK) VAL=0.9 RISE=1 TD=14n TARG v(C4) VAL=0.9 RISE=1 TD=14n
+    meas tran tp_c0f_s1 TRIG v(CLK) VAL=0.9 RISE=1 TD=24n TARG v(S1) VAL=0.9 RISE=1 TD=24n
+    meas tran tp_c0f_s2 TRIG v(CLK) VAL=0.9 RISE=1 TD=24n TARG v(S2) VAL=0.9 RISE=1 TD=24n
+    meas tran tp_c0f_s3 TRIG v(CLK) VAL=0.9 RISE=1 TD=24n TARG v(S3) VAL=0.9 RISE=1 TD=24n
+    meas tran tp_c0f_c4 TRIG v(CLK) VAL=0.9 RISE=1 TD=24n TARG v(C4) VAL=0.9 FALL=1 TD=24n
+
+    * Launch-edge to CLA output delay: generate path
+    meas tran tp_a0r_s2 TRIG v(CLK) VAL=0.9 RISE=1 TD=44n TARG v(S2) VAL=0.9 FALL=1 TD=44n
+    meas tran tp_a0r_s3 TRIG v(CLK) VAL=0.9 RISE=1 TD=44n TARG v(S3) VAL=0.9 FALL=1 TD=44n
+    meas tran tp_a0r_c4 TRIG v(CLK) VAL=0.9 RISE=1 TD=44n TARG v(C4) VAL=0.9 RISE=1 TD=44n
+    meas tran tp_a0f_s2 TRIG v(CLK) VAL=0.9 RISE=1 TD=54n TARG v(S2) VAL=0.9 RISE=1 TD=54n
+    meas tran tp_a0f_s3 TRIG v(CLK) VAL=0.9 RISE=1 TD=54n TARG v(S3) VAL=0.9 RISE=1 TD=54n
+    meas tran tp_a0f_c4 TRIG v(CLK) VAL=0.9 RISE=1 TD=54n TARG v(C4) VAL=0.9 FALL=1 TD=54n
+
+    * Worst-case clock-to-Q delays
+    let tcq_in_worst = max(tcq_in_rise,tcq_in_fall)
+    let tcq_out_worst = max(tcq_out_rise,tcq_out_fall)
+
+    * Worst-case launch-edge to CLA output delay
+    let r1 = max(max(tp_c0r_s1,tp_c0r_s2),max(tp_c0r_s3,tp_c0r_c4))
+    let r2 = max(max(tp_c0f_s1,tp_c0f_s2),max(tp_c0f_s3,tp_c0f_c4))
+    let r3 = max(max(tp_a0r_s2,tp_a0r_s3),tp_a0r_c4)
+    let r4 = max(max(tp_a0f_s2,tp_a0f_s3),tp_a0f_c4)
+    let tpath_worst = max(max(r1,r2),max(r3,r4))
+
+    * Average power over 13 clock cycles
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=5n TO=135n
+
+    * Convert units
+    let tcq_in_rise_ps = tcq_in_rise*1e12
+    let tcq_in_fall_ps = tcq_in_fall*1e12
+    let tcq_in_worst_ps = tcq_in_worst*1e12
+    let tcq_out_rise_ps = tcq_out_rise*1e12
+    let tcq_out_fall_ps = tcq_out_fall*1e12
+    let tcq_out_worst_ps = tcq_out_worst*1e12
+    let tpath_worst_ps = tpath_worst*1e12
+    let pavg_uW = pavg*1e6
+
+    print tcq_in_rise_ps
+    print tcq_in_fall_ps
+    print tcq_in_worst_ps
+    print tcq_out_rise_ps
+    print tcq_out_fall_ps
+    print tcq_out_worst_ps
+    print tpath_worst_ps
+    print pavg_uW
+
+    * Functional verification - sample the registered outputs of every vector
+    compose tin values 5n 15n 25n 35n 45n 55n 65n 75n 85n 95n 105n 115n
+    compose tout values 24n 34n 44n 54n 64n 74n 84n 94n 104n 114n 124n 134n
+    compose expected values 15 16 15 15 16 15 13 16 15 31 8 0
+
+    echo "t_capture_ns,t_sample_ns,A,B,Cin,Expected,Obtained,Result" > cla4_top_functional.csv
+    let errors = 0
+    let k = 0
+    while k < 12
+        let ti = tin[k]
+        let to = tout[k]
+        meas tran va0 FIND v(A0) AT=$&ti
+        meas tran va1 FIND v(A1) AT=$&ti
+        meas tran va2 FIND v(A2) AT=$&ti
+        meas tran va3 FIND v(A3) AT=$&ti
+        meas tran vb0 FIND v(B0) AT=$&ti
+        meas tran vb1 FIND v(B1) AT=$&ti
+        meas tran vb2 FIND v(B2) AT=$&ti
+        meas tran vb3 FIND v(B3) AT=$&ti
+        meas tran vc0 FIND v(C0) AT=$&ti
+        meas tran vs0 FIND v(QS0) AT=$&to
+        meas tran vs1 FIND v(QS1) AT=$&to
+        meas tran vs2 FIND v(QS2) AT=$&to
+        meas tran vs3 FIND v(QS3) AT=$&to
+        meas tran vc4 FIND v(QC4) AT=$&to
+
+        * Decode logic levels using the 0.9 V threshold
+        let aval = (va0 gt 0.9) + 2*(va1 gt 0.9) + 4*(va2 gt 0.9) + 8*(va3 gt 0.9)
+        let bval = (vb0 gt 0.9) + 2*(vb1 gt 0.9) + 4*(vb2 gt 0.9) + 8*(vb3 gt 0.9)
+        let cval = (vc0 gt 0.9)
+        let got = (vs0 gt 0.9) + 2*(vs1 gt 0.9) + 4*(vs2 gt 0.9) + 8*(vs3 gt 0.9) + 16*(vc4 gt 0.9)
+        let exp = expected[k]
+        let tins = ti*1e9
+        let touts = to*1e9
+
+        if got = exp
+            echo "$&tins,$&touts,$&aval,$&bval,$&cval,$&exp,$&got,PASS" >> cla4_top_functional.csv
+        else
+            echo "$&tins,$&touts,$&aval,$&bval,$&cval,$&exp,$&got,FAIL" >> cla4_top_functional.csv
+            let errors = errors + 1
+        end
+        let k = k + 1
+    end
+    print errors
+
+    * Plot waveforms
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Part I Q6 - Registered CLA4 Inputs'
+    plot v(CLK)+10 v(QA0)+8 v(QA1)+6 v(QB0)+4 v(QB1)+2 v(QC0)
+    set curplottitle='Ananya Sinha (2025112007) - Part I Q6 - Registered CLA4 Outputs'
+    plot v(CLK)+10 v(QS0)+8 v(QS1)+6 v(QS2)+4 v(QS3)+2 v(QC4)
+    set curplottitle='Ananya Sinha (2025112007) - Part I Q6 - CLA4 Critical Path (Launch to Capture)'
+    plot v(CLK)+8 v(QA0)+6 v(S2)+4 v(C4)+2 v(QC4) xlimit 40n 70n
+.endc
+
+.end

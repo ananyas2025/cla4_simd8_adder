@@ -1,0 +1,110 @@
+* Sum Block - Optimisation
+
+.include "../../TSMC_180nm.txt"
+.include "../../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Initial transistor widths
+.param Wn=0.27u
+.param Wp=0.45u
+
+* Input Signals
+VP0 P0 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC0 C0 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP1 P1 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC1 C1 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP2 P2 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC2 C2 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+VP3 P3 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VC3 C3 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+* Sum Block
+X0 P0 C0 S0 vdd XOR2 Wn={Wn} Wp={Wp}
+X1 P1 C1 S1 vdd XOR2 Wn={Wn} Wp={Wp}
+X2 P2 C2 S2 vdd XOR2 Wn={Wn} Wp={Wp}
+X3 P3 C3 S3 vdd XOR2 Wn={Wn} Wp={Wp}
+
+* Output Loads
+CS0 S0 0 1f
+CS1 S1 0 1f
+CS2 S2 0 1f
+CS3 S3 0 1f
+
+.control
+    * Create CSV file
+    echo Wp_um,Wn_um,tpLH_Brise_ps,tpHL_Arise_ps,tpLH_Bfall_ps,tpHL_Afall_ps,tpLH_A22rise_ps,tpHL_B25rise_ps,tpLH_A30fall_ps,tpHL_B35fall_ps,tworst_ps,Pavg_uW,Aproxy_um2 > sum_sweep.csv
+
+    * Sweep PMOS width
+    let i = 0
+    while i < 3
+        let wp_um = 0.36 + 0.09*i
+        let wp = wp_um*1e-6
+
+        * Sweep NMOS width
+        let j = 0
+        while j < 3
+            let wn_um = 0.27 + 0.09*j
+            let wn = wn_um*1e-6
+
+            * Apply new widths
+            alterparam Wp = $&wp
+            alterparam Wn = $&wn
+
+            reset
+
+            tran 1p 40n
+
+            * XOR propagation delays
+            meas tran tpLH_Brise TRIG v(C0) VAL=0.9 RISE=1 TD=4n TARG v(S0) VAL=0.9 RISE=1 TD=4n
+            meas tran tpHL_Arise TRIG v(P0) VAL=0.9 RISE=1 TD=9n TARG v(S0) VAL=0.9 FALL=1 TD=9n
+            meas tran tpLH_Bfall TRIG v(C0) VAL=0.9 FALL=1 TD=14n TARG v(S0) VAL=0.9 RISE=1 TD=14n
+            meas tran tpHL_Afall TRIG v(P0) VAL=0.9 FALL=1 TD=19n TARG v(S0) VAL=0.9 FALL=1 TD=19n
+            meas tran tpLH_A22rise TRIG v(P0) VAL=0.9 RISE=1 TD=21n TARG v(S0) VAL=0.9 RISE=1 TD=21n
+            meas tran tpHL_B25rise TRIG v(C0) VAL=0.9 RISE=1 TD=24n TARG v(S0) VAL=0.9 FALL=1 TD=24n
+            meas tran tpLH_A30fall TRIG v(P0) VAL=0.9 FALL=1 TD=29n TARG v(S0) VAL=0.9 RISE=1 TD=29n
+            meas tran tpHL_B35fall TRIG v(C0) VAL=0.9 FALL=1 TD=34n TARG v(S0) VAL=0.9 FALL=1 TD=34n
+
+            * Worst-case delay across all eight transitions
+            let t1 = max(tpLH_Brise,tpHL_Arise)
+            let t2 = max(tpLH_Bfall,tpHL_Afall)
+            let t3 = max(tpLH_A22rise,tpHL_B25rise)
+            let t4 = max(tpLH_A30fall,tpHL_B35fall)
+
+            let tworst = max(max(t1,t2),max(t3,t4))
+
+            * Average power over the same 35 ns window
+            let pwr = -v(vdd)*i(VDD)
+            meas tran pavg AVG pwr FROM=2.05n TO=37.05n
+
+            * Area proxy for one XOR2 cell
+            let aproxy = 0.18*(2*wp_um + 2*wn_um + 2*2.1 + 2*0.84)
+
+            * Convert units
+            let tpLH_Brise_ps = tpLH_Brise*1e12
+            let tpHL_Arise_ps = tpHL_Arise*1e12
+            let tpLH_Bfall_ps = tpLH_Bfall*1e12
+            let tpHL_Afall_ps = tpHL_Afall*1e12
+            let tpLH_A22rise_ps = tpLH_A22rise*1e12
+            let tpHL_B25rise_ps = tpHL_B25rise*1e12
+            let tpLH_A30fall_ps = tpLH_A30fall*1e12
+            let tpHL_B35fall_ps = tpHL_B35fall*1e12
+            let tworst_ps = tworst*1e12
+            let pavg_uW = pavg*1e6
+
+            * Store results in CSV
+            echo $&wp_um,$&wn_um,$&tpLH_Brise_ps,$&tpHL_Arise_ps,$&tpLH_Bfall_ps,$&tpHL_Afall_ps,$&tpLH_A22rise_ps,$&tpHL_B25rise_ps,$&tpLH_A30fall_ps,$&tpHL_B35fall_ps,$&tworst_ps,$&pavg_uW,$&aproxy >> sum_sweep.csv
+
+            let j = j + 1
+        end
+        let i = i + 1
+    end
+.endc
+
+.end

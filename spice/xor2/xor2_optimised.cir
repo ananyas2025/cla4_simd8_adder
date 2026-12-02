@@ -1,0 +1,48 @@
+* XOR2 - Optimised Transmission-Gate Design
+
+.include "../TSMC_180nm.txt"
+.include "../cla4_cells.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Test input signals
+VA A 0 PWL(0 0 4.9n 0 5n 0 9.9n 0 10n 1.8 14.9n 1.8 15n 1.8 19.9n 1.8 20n 0 21.9n 0 22n 1.8 29.9n 1.8 30n 0 34.9n 0 35n 0 40n 0)
+VB B 0 PWL(0 0 4.9n 0 5n 1.8 9.9n 1.8 10n 1.8 14.9n 1.8 15n 0 19.9n 0 20n 0 24.9n 0 25n 1.8 29.9n 1.8 30n 1.8 34.9n 1.8 35n 0 40n 0)
+
+* Complemented input signals
+X1 A A_bar vdd INV
+X2 B B_bar vdd INV
+
+* Optimised transistor widths
+.param Wp=0.42u
+.param Wn=0.21u
+
+* XOR2 gate using transmission gates
+Mp1 B A Y vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+Mp2 B_bar A_bar Y vdd CMOSP W={Wp} L=0.18u AS={0.45u*Wp} PS={0.9u+2*Wp} AD={0.45u*Wp} PD={0.9u+2*Wp}
+Mn1 Y A_bar B 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+Mn2 Y A B_bar 0 CMOSN W={Wn} L=0.18u AS={0.45u*Wn} PS={0.9u+2*Wn} AD={0.45u*Wn} PD={0.9u+2*Wn}
+
+* Load capacitance at output of XOR2 gate
+CL Y 0 1f
+
+.tran 1p 40n 0 1p
+
+.control
+    run
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set curplottitle='Ananya Sinha (2025112007) - Output Waveforms for Optimised XOR2 Gate'
+    set xbrushwidth=3
+    plot v(A) v(B)+2 v(Y)+4
+.endc
+
+.end

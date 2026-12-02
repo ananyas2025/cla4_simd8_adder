@@ -1,0 +1,289 @@
+magic
+tech scmos
+timestamp 1796143760
+<< error_s >>
+rect 450 70 451 74
+<< polysilicon >>
+rect 113 4 115 23
+rect 359 4 361 23
+rect 610 4 612 23
+rect 854 4 856 23
+<< polycontact >>
+rect 112 0 116 4
+rect 358 0 362 4
+rect 609 0 613 4
+rect 853 0 857 4
+<< metal1 >>
+rect -10 136 985 141
+rect 21 63 25 136
+rect 96 94 101 136
+rect 168 122 172 136
+rect 65 69 72 73
+rect 267 63 273 136
+rect 342 94 346 136
+rect 418 122 421 136
+rect 311 69 318 73
+rect 450 70 453 74
+rect 518 63 523 136
+rect 593 94 599 136
+rect 673 122 677 136
+rect 562 69 569 73
+rect 762 63 766 136
+rect 837 94 842 136
+rect 921 122 925 136
+rect 806 69 813 73
+rect 21 -6 25 2
+rect 175 -6 179 2
+rect 267 -6 271 2
+rect 421 -6 425 2
+rect 518 -6 522 2
+rect 672 -6 676 2
+rect 762 -6 766 2
+rect 916 -6 920 2
+rect -10 -10 985 -6
+rect -10 -18 3 -14
+rect 8 -18 69 -14
+rect 74 -18 145 -14
+rect 266 -18 353 -14
+rect 517 -18 604 -14
+rect 761 -18 848 -14
+rect -10 -26 28 -22
+rect 33 -26 60 -22
+rect 65 -26 197 -22
+rect 291 -26 378 -22
+rect 542 -26 629 -22
+rect 786 -26 873 -22
+rect -10 -34 249 -30
+rect 254 -34 315 -30
+rect 320 -34 391 -30
+rect -10 -42 274 -38
+rect 279 -42 306 -38
+rect 311 -42 443 -38
+rect -10 -50 500 -46
+rect 505 -50 566 -46
+rect 571 -50 642 -46
+rect -10 -58 525 -54
+rect 530 -58 557 -54
+rect 562 -58 694 -54
+rect 699 -58 722 -54
+rect -10 -66 744 -62
+rect 749 -66 810 -62
+rect 815 -66 886 -62
+rect -10 -74 769 -70
+rect 774 -74 801 -70
+rect 806 -74 938 -70
+rect 20 -82 107 -78
+rect 45 -90 132 -86
+<< m2contact >>
+rect 60 69 65 74
+rect 197 69 202 74
+rect 145 62 150 67
+rect 224 63 229 68
+rect 306 69 311 74
+rect 443 69 448 74
+rect 391 62 396 67
+rect 470 63 475 68
+rect 557 69 562 74
+rect 694 69 699 74
+rect 642 62 647 67
+rect 721 63 726 68
+rect 801 69 806 74
+rect 938 69 943 74
+rect 886 62 891 67
+rect 965 63 970 68
+rect 132 54 137 59
+rect 378 54 383 59
+rect 629 54 634 59
+rect 873 54 878 59
+rect 69 46 74 51
+rect 315 46 320 51
+rect 566 46 571 51
+rect 810 46 815 51
+rect 94 34 99 39
+rect 340 34 345 39
+rect 591 34 596 39
+rect 835 34 840 39
+rect 3 20 8 25
+rect 15 20 20 25
+rect 28 20 33 25
+rect 40 20 45 25
+rect 249 20 254 25
+rect 261 20 266 25
+rect 274 20 279 25
+rect 286 20 291 25
+rect 500 20 505 25
+rect 512 20 517 25
+rect 525 20 530 25
+rect 537 20 542 25
+rect 744 20 749 25
+rect 756 20 761 25
+rect 769 20 774 25
+rect 781 20 786 25
+rect 107 0 112 5
+rect 353 0 358 5
+rect 604 0 609 5
+rect 848 0 853 5
+rect 3 -19 8 -14
+rect 69 -19 74 -14
+rect 145 -19 150 -14
+rect 261 -19 266 -14
+rect 353 -19 358 -14
+rect 512 -19 517 -14
+rect 604 -19 609 -14
+rect 756 -19 761 -14
+rect 848 -19 853 -14
+rect 28 -27 33 -22
+rect 60 -27 65 -22
+rect 197 -27 202 -22
+rect 286 -27 291 -22
+rect 378 -27 383 -22
+rect 537 -27 542 -22
+rect 629 -27 634 -22
+rect 781 -27 786 -22
+rect 873 -27 878 -22
+rect 249 -35 254 -30
+rect 315 -35 320 -30
+rect 391 -35 396 -30
+rect 274 -43 279 -38
+rect 306 -43 311 -38
+rect 443 -43 448 -38
+rect 500 -51 505 -46
+rect 566 -51 571 -46
+rect 642 -51 647 -46
+rect 525 -59 530 -54
+rect 557 -59 562 -54
+rect 694 -59 699 -54
+rect 744 -67 749 -62
+rect 810 -67 815 -62
+rect 886 -67 891 -62
+rect 769 -75 774 -70
+rect 801 -75 806 -70
+rect 938 -75 943 -70
+rect 15 -83 20 -78
+rect 107 -83 112 -78
+rect 40 -91 45 -86
+rect 132 -91 137 -86
+<< metal2 >>
+rect 3 -14 8 20
+rect 15 -78 20 20
+rect 28 -22 33 20
+rect 40 -86 45 20
+rect 60 -22 65 69
+rect 69 -14 74 46
+rect 107 -78 112 0
+rect 132 -86 137 54
+rect 145 -14 150 62
+rect 197 -22 202 69
+rect 249 -30 254 20
+rect 261 -14 266 20
+rect 274 -38 279 20
+rect 286 -22 291 20
+rect 306 -38 311 69
+rect 315 -30 320 46
+rect 353 -14 358 0
+rect 378 -22 383 54
+rect 391 -30 396 62
+rect 443 -38 448 69
+rect 500 -46 505 20
+rect 512 -14 517 20
+rect 525 -54 530 20
+rect 537 -22 542 20
+rect 557 -54 562 69
+rect 566 -46 571 46
+rect 604 -14 609 0
+rect 629 -22 634 54
+rect 642 -46 647 62
+rect 694 -54 699 69
+rect 744 -62 749 20
+rect 756 -14 761 20
+rect 769 -70 774 20
+rect 781 -22 786 20
+rect 801 -70 806 69
+rect 810 -62 815 46
+rect 848 -14 853 0
+rect 873 -22 878 54
+rect 886 -62 891 62
+rect 938 -70 943 69
+use inverter  inverter_0
+timestamp 1796136335
+transform 1 0 0 0 1 26
+box 0 -26 25 42
+use inverter  inverter_1
+timestamp 1796136335
+transform 1 0 25 0 1 26
+box 0 -26 25 42
+use xor2  xor2_0
+timestamp 1796135472
+transform 1 0 66 0 1 74
+box 0 -59 66 28
+use and2  and2_0
+timestamp 1796139575
+transform 1 0 145 0 1 75
+box 0 -75 89 53
+use inverter  inverter_2
+timestamp 1796136335
+transform 1 0 246 0 1 26
+box 0 -26 25 42
+use inverter  inverter_3
+timestamp 1796136335
+transform 1 0 271 0 1 26
+box 0 -26 25 42
+use xor2  xor2_1
+timestamp 1796135472
+transform 1 0 312 0 1 74
+box 0 -59 66 28
+use and2  and2_1
+timestamp 1796139575
+transform 1 0 391 0 1 75
+box 0 -75 89 53
+use inverter  inverter_4
+timestamp 1796136335
+transform 1 0 497 0 1 26
+box 0 -26 25 42
+use inverter  inverter_5
+timestamp 1796136335
+transform 1 0 522 0 1 26
+box 0 -26 25 42
+use xor2  xor2_2
+timestamp 1796135472
+transform 1 0 563 0 1 74
+box 0 -59 66 28
+use and2  and2_2
+timestamp 1796139575
+transform 1 0 642 0 1 75
+box 0 -75 89 53
+use inverter  inverter_6
+timestamp 1796136335
+transform 1 0 741 0 1 26
+box 0 -26 25 42
+use inverter  inverter_7
+timestamp 1796136335
+transform 1 0 766 0 1 26
+box 0 -26 25 42
+use xor2  xor2_3
+timestamp 1796135472
+transform 1 0 807 0 1 74
+box 0 -59 66 28
+use and2  and2_3
+timestamp 1796139575
+transform 1 0 886 0 1 75
+box 0 -75 89 53
+<< labels >>
+rlabel metal1 -10 -18 -6 -14 7 A0
+rlabel metal1 -10 -26 -6 -22 7 B0
+rlabel metal1 -10 -34 -6 -30 7 A1
+rlabel metal1 -10 -42 -6 -38 7 B1
+rlabel metal1 -10 -50 -6 -46 7 A2
+rlabel metal1 -10 -58 -6 -54 7 B2
+rlabel metal1 -10 -66 -6 -62 7 A3
+rlabel metal1 -10 -74 -6 -70 7 B3
+rlabel m2contact 94 34 99 39 1 P0
+rlabel m2contact 224 63 229 68 1 G0
+rlabel m2contact 340 34 345 39 1 P1
+rlabel m2contact 470 63 475 68 1 G1
+rlabel m2contact 591 34 596 39 1 P2
+rlabel m2contact 721 63 726 68 1 G2
+rlabel m2contact 835 34 840 39 1 P3
+rlabel m2contact 965 63 970 68 1 G3
+rlabel metal1 40 137 60 140 1 vdd
+<< end >>

@@ -1,0 +1,46 @@
+* NAND2 Gate - Post-Layout Verification
+
+.option scale=0.09u
+.temp 27
+
+.include "../TSMC_180nm.txt"
+
+* Transistor models
+.model nfet nmos level=49
+.model pfet pmos level=49
+
+* MAGIC-extracted NAND2 circuit
+M1000 Y B a_13_n39# Gnd nfet w=19 l=2 ad=95 pd=48 as=190 ps=58
+M1001 Y A vdd vdd pfet w=23 l=2 ad=230 pd=66 as=230 ps=112
+M1002 vdd B Y vdd pfet w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1003 a_13_n39# A gnd Gnd nfet w=19 l=2 ad=0 pd=0 as=95 ps=48
+
+* Power Supply
+Vdd vdd 0 DC 1.8
+Vgnd gnd 0 DC 0
+
+* Input signals
+VA A 0 PULSE(0 1.8 20n 50p 50p 20n 40n)
+VB B 0 PULSE(0 1.8 10n 50p 50p 10n 20n)
+
+* Output load
+Cload Y 0 10f
+
+.tran 10p 40n
+
+.control
+    set noinit
+    set brief
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    run
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout NAND2 Gate'
+    plot V(A)+4 V(B)+2 V(Y)
+.endc
+
+.end

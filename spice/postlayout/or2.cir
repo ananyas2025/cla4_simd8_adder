@@ -1,0 +1,45 @@
+* OR2 Gate - Post-Layout Verification
+
+.option scale=0.09u
+.temp 27
+
+.include "../TSMC_180nm.txt"
+
+* MAGIC-extracted OR2 circuit
+M1000 A_bar A gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=185 ps=104
+M1001 B_bar B gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=0 ps=0
+M1002 B_bar B vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=460 ps=224
+M1003 Y A_bar vdd vdd cmosp w=23 l=2 ad=230 pd=66 as=0 ps=0
+M1004 vdd B_bar Y vdd cmosp w=23 l=2 ad=0 pd=0 as=0 ps=0
+M1005 a_51_35# A_bar gnd Gnd cmosn w=19 l=2 ad=190 pd=58 as=0 ps=0
+M1006 Y B_bar a_51_35# Gnd cmosn w=19 l=2 ad=95 pd=48 as=0 ps=0
+M1007 A_bar A vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=0 ps=0
+
+* Power Supply
+Vdd vdd 0 DC 1.8
+
+* Input signals
+VA A 0 PULSE(0 1.8 20n 50p 50p 20n 40n)
+VB B 0 PULSE(0 1.8 10n 50p 50p 10n 20n)
+
+* Output load
+Cload Y 0 10f
+
+.tran 10p 40n
+
+.control
+    set noinit
+    set brief
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    run
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout OR2 Gate'
+    plot V(A)+4 V(B)+2 V(Y)
+.endc
+
+.end

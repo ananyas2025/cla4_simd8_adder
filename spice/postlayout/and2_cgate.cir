@@ -1,0 +1,97 @@
+* Carry-Gating Cell - Post-Layout Characterisation
+
+.include "../TSMC_180nm.txt"
+.include "../cla4_cells.inc"
+.include "../cla4_blocks.inc"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* MAGIC-extracted carry-gating AND2 circuit
+.subckt AND2_CGATE_EXT nand2_0/A nand2_0/B inverter_0/out nand2_0/vdd nand2_0/gnd
+    M1000 inverter_0/out nand2_0/Y nand2_0/vdd nand2_0/vdd cmosp w=2.07u l=0.18u ad=0.9315p pd=5.04u as=2.794p ps=15.12u
+    M1001 inverter_0/out nand2_0/Y nand2_0/gnd Gnd cmosn w=0.81u l=0.18u ad=0.3645p pd=2.52u as=1.134p ps=6.84u
+    M1002 nand2_0/Y nand2_0/B nand2_0/a_13_n39# Gnd cmosn w=1.71u l=0.18u ad=0.7695p pd=4.32u as=1.539p ps=5.22u
+    M1003 nand2_0/Y nand2_0/A nand2_0/vdd nand2_0/vdd cmosp w=2.07u l=0.18u ad=1.863p pd=5.94u as=0p ps=0u
+    M1004 nand2_0/vdd nand2_0/B nand2_0/Y nand2_0/vdd cmosp w=2.07u l=0.18u ad=0p pd=0u as=0p ps=0u
+    M1005 nand2_0/a_13_n39# nand2_0/A nand2_0/gnd Gnd cmosn w=1.71u l=0.18u ad=0p pd=0u as=0p ps=0u
+    C0 nand2_0/vdd Gnd 2.53fF
+.ends AND2_CGATE_EXT
+
+* Input signals
+VCIN CIN 0 PWL(0 0 4.9n 0 5n 1.8 14.9n 1.8 15n 0 21.9n 0 22n 1.8 49.9n 1.8 50n 0 54.9n 0 55n 1.8 60n 1.8)
+VMODE MODE 0 PWL(0 0 24.9n 0 25n 1.8 34.9n 1.8 35n 0 44.9n 0 45n 1.8 60n 1.8)
+
+* CLA1 operands: A = 1111, B = 0000, so the incoming carry propagates to every sum bit
+VHI hi 0 1.8
+
+* Carry-out driver - replica of the carry-block output stage (OR2 with WCN = 0.90u, WCP = 1.80u)
+XDRV CIN 0 CO vdd OR2 Wn=0.90u Wp=1.80u
+
+* Static carry-gating cell: mode inverter (reference sizing) + extracted AND2
+XMINV MODE MODE_bar vdd INV
+XGATE MODE_bar CO CI vdd 0 AND2_CGATE_EXT
+
+* CLA1
+XCLA hi hi hi hi 0 0 0 0 CI S0 S1 S2 S3 C4 vdd CLA4
+
+* Output loads - specified Wp/Wn = 20λ/10λ inverter
+XL0 S0 SB0 vdd LOAD_INV
+XL1 S1 SB1 vdd LOAD_INV
+XL2 S2 SB2 vdd LOAD_INV
+XL3 S3 SB3 vdd LOAD_INV
+
+.control
+    tran 1p 60n
+
+    * Gating cell delay (COUT0 -> CIN1)
+    meas tran tgate_rise TRIG v(CO) VAL=0.9 RISE=1 TD=4n TARG v(CI) VAL=0.9 RISE=1 TD=4n
+    meas tran tgate_fall TRIG v(CO) VAL=0.9 FALL=1 TD=14n TARG v(CI) VAL=0.9 FALL=1 TD=14n
+
+    * Carry to MSB sum delay of CLA1 (CIN -> S3)
+    meas tran tp_r TRIG v(CIN) VAL=0.9 RISE=1 TD=4n TARG v(S3) VAL=0.9 FALL=1 TD=4n
+    meas tran tp_f TRIG v(CIN) VAL=0.9 FALL=1 TD=14n TARG v(S3) VAL=0.9 RISE=1 TD=14n
+
+    * MODE -> CIN1 delay
+    meas tran tmode_fall TRIG v(MODE) VAL=0.9 RISE=1 TD=24n TARG v(CI) VAL=0.9 FALL=1 TD=24n
+    meas tran tmode_rise TRIG v(MODE) VAL=0.9 FALL=1 TD=34n TARG v(CI) VAL=0.9 RISE=1 TD=34n
+
+    * Isolation check in MODE = 1
+    meas tran ci_max MAX v(CI) FROM=46n TO=60n
+
+    * Average power in MODE = 0
+    let pwr = -v(vdd)*i(VDD)
+    meas tran pavg AVG pwr FROM=2n TO=20n
+
+    * Convert units
+    let tgate_rise_ps = tgate_rise*1e12
+    let tgate_fall_ps = tgate_fall*1e12
+    let tgate_worst_ps = max(tgate_rise_ps,tgate_fall_ps)
+    let tpath_worst_ps = max(tp_r,tp_f)*1e12
+    let tmode_fall_ps = tmode_fall*1e12
+    let tmode_rise_ps = tmode_rise*1e12
+    let pavg_uW = pavg*1e6
+
+    print tgate_rise_ps
+    print tgate_fall_ps
+    print tgate_worst_ps
+    print tpath_worst_ps
+    print tmode_fall_ps
+    print tmode_rise_ps
+    print ci_max
+    print pavg_uW
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout Output Waveforms of Carry-Gating Cell'
+    plot v(MODE) v(CO)+2 v(CI)+4 v(S3)+6
+.endc
+
+.end

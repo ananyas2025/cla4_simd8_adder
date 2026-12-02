@@ -1,0 +1,52 @@
+* Reference Inverter - Post-Layout Characterisation
+
+.option scale=0.09u
+
+.include "../TSMC_180nm.txt"
+
+.temp 27
+
+* Power Supply
+VDD vdd 0 1.8
+
+* Test input signal
+Vin in 0 PULSE(0 1.8 1n 100p 100p 4.9n 10n)
+
+* MAGIC-extracted inverter circuit
+M1000 out in vdd vdd cmosp w=23 l=2 ad=115 pd=56 as=115 ps=56
+M1001 out in gnd Gnd cmosn w=9 l=2 ad=45 pd=28 as=65 ps=38
+
+* Load capacitance at ouput of inverter
+C out 0 1f
+
+.tran 1p 10n 0 1p
+
+.control
+    run
+
+    * Propagation delay measurements
+    meas tran tpLH TRIG v(in) VAL=0.9 FALL=1 TARG v(out) VAL=0.9 RISE=1
+    meas tran tpHL TRIG v(in) VAL=0.9 RISE=1 TARG v(out) VAL=0.9 FALL=1
+
+    * We will consider the worst-case propagation delay, which is max{tpLH, tpHL}
+    let tworst = max(tpLH, tpHL)
+
+    * Convert delay from seconds to picoseconds
+    let tplh_ps = tpLH * 1e12
+    let tphl_ps = tpHL * 1e12
+    let tworst_ps = tworst * 1e12
+
+    print tplh_ps tphl_ps tworst_ps
+
+    set color0='white'
+    set color1='black'
+    set color5='darkorange'
+    set color7='brown'
+    set color8='darkgreen'
+    set color9='navy'
+    set xbrushwidth=3
+    set curplottitle='Ananya Sinha (2025112007) - Post-Layout Reference Inverter'
+    plot V(in)+2.5 V(out)
+.endc
+
+.end

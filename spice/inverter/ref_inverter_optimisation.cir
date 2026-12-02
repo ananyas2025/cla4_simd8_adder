@@ -1,0 +1,60 @@
+* Sweeping values of W and r to obtain optimal values for static CMOS-based inverter
+* NMOS is of width W; PMOS is of width rW
+* Channel length (lambda) = 0.09u
+
+.include "../TSMC_180nm.txt"
+.temp 27
+
+* Power supply
+VDD vdd 0 1.8
+
+* Test input signal
+Vin in 0 PULSE(0 1.8 1n 100p 100p 4.9n 10n)
+
+.param W=240n
+.param r=2
+
+* Static CMOS inverter design
+Mp out in vdd vdd CMOSP W={r*W} L=0.18u AS={0.45u*r*W} PS={0.9u+2*r*W} AD={0.45u*r*W} PD={0.9u+2*r*W}
+Mn out in 0 0 CMOSN W={W} L=0.18u AS={0.45u*W} PS={0.9u+2*W} AD={0.45u*W} PD={0.9u+2*W}
+
+* Load capacitance at ouput of inverter
+C out 0 1f
+
+.tran 1p 10n 0 1p
+
+.control
+
+    * CSV header
+    echo Wn,Wp,r,tpLH_ps,tpHL_ps,tworst_ps,area_proxy_um2 >> inverter_sweep.csv
+
+    foreach wval 240n 300n 360n 420n 480n 540n 600n 660n 720n 780n 840n 900n 960n 1020n 1080n
+        foreach rval 0.5 0.75 1 1.25 1.5 1.75 2 2.25 2.5 2.75 3
+            alterparam W = $wval
+            alterparam r = $rval
+
+            reset
+            run
+
+            meas tran tpLH TRIG v(in) VAL=0.9 FALL=1 TARG v(out) VAL=0.9 RISE=1
+            meas tran tpHL TRIG v(in) VAL=0.9 RISE=1 TARG v(out) VAL=0.9 FALL=1
+
+            * We will consider the worst-case propagation delay, which is max{tpLH, tpHL}
+            let tworst = max(tpLH, tpHL)
+
+            * Calculate PMOS width and channel-area proxy
+            let wpval = $wval * $rval
+            let areaval = 0.18 * ($wval * 1e6) * (1 + $rval)
+
+            * Convert delay from seconds to picoseconds
+            let tplh_ps = tpLH * 1e12
+            let tphl_ps = tpHL * 1e12
+            let tworst_ps = tworst * 1e12
+
+            echo "$wval,$&wpval,$rval,$&tplh_ps,$&tphl_ps,$&tworst_ps,$&areaval" >> inverter_sweep.csv
+
+        end
+    end
+.endc
+
+.end
